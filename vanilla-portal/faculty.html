@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Science Smart Portal — Faculty</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<div class="app-layout">
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand"><div class="sidebar-logo"><i class="fa-solid fa-flask"></i></div><div class="sidebar-brand-text"><h2>Science Smart Portal</h2><p>Faculty of Science</p></div></div>
+    <div class="sidebar-user"><div class="sidebar-user-info"><div class="sidebar-avatar"><span class="sidebar-avatar-text">SI</span></div><div><div class="sidebar-user-name user-name-display"></div><div class="sidebar-user-detail user-detail-display"></div></div></div><span class="role-badge faculty user-role-badge">Faculty</span></div>
+    <nav class="sidebar-nav">
+      <div class="nav-item active" data-section="dashboard" onclick="showSection('dashboard')"><i class="fa-solid fa-table-columns" style="width:16px"></i> Dashboard<i class="fa-solid fa-chevron-right nav-chevron"></i></div>
+      <div class="nav-item" data-section="meetings" onclick="showSection('meetings')"><i class="fa-solid fa-users" style="width:16px"></i> Meetings</div>
+      <div class="nav-item" data-section="voting" onclick="showSection('voting')"><i class="fa-solid fa-vote-yea" style="width:16px"></i> Voting</div>
+      <div class="nav-item" data-section="question-bank" onclick="showSection('question-bank')"><i class="fa-solid fa-book-open" style="width:16px"></i> Question Bank</div>
+      <div class="nav-item" data-section="students" onclick="showSection('students')"><i class="fa-solid fa-user-graduate" style="width:16px"></i> Student Follow-up</div>
+      <div class="nav-item" data-section="profile" onclick="showSection('profile')"><i class="fa-solid fa-circle-user" style="width:16px"></i> My Profile</div>
+      <div class="nav-item" data-section="complaints" onclick="showSection('complaints')"><i class="fa-solid fa-triangle-exclamation" style="width:16px"></i> Complaints</div>
+      <div class="nav-item" data-section="community" onclick="showSection('community')"><i class="fa-solid fa-globe" style="width:16px"></i> Community</div>
+    </nav>
+    <div class="sidebar-footer"><button class="btn-signout" onclick="Auth.logout()"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</button></div>
+  </aside>
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="btn btn-ghost btn-icon btn-mobile-menu" onclick="openSidebar()"><i class="fa-solid fa-bars"></i></button>
+        <div class="topbar-title"><i class="fa-solid fa-chalkboard-user" style="color:var(--text-muted)"></i> <span class="topbar-role-text">Faculty Portal</span></div>
+      </div>
+      <div class="topbar-right">
+        <button class="btn btn-ghost btn-icon" onclick="toggleTheme()"><i class="fa-solid fa-moon" id="themeIcon"></i></button>
+        <div class="notif-btn" style="position:relative"><button class="btn btn-ghost btn-icon" onclick="toggleNotif()" style="position:relative"><i class="fa-solid fa-bell"></i><span class="notif-badge" id="notifCount" style="position:absolute;top:4px;right:4px;font-size:9px;min-width:16px;height:16px;border-radius:99px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;padding:0 4px"></span></button><div class="notif-dropdown" id="notifDropdown"></div></div>
+        <div style="position:relative"><button class="btn btn-icon" onclick="toggleUserMenu()" style="border-radius:50%;width:34px;height:34px;background:var(--primary-light);color:var(--primary);font-weight:700;font-size:12px"><span class="topbar-avatar-text">SI</span></button><div class="user-dropdown" id="userDropdown"><div class="user-dropdown-info"><div class="user-dropdown-name user-name-display"></div><div class="user-dropdown-detail user-detail-display"></div></div><div class="user-dropdown-item danger" onclick="Auth.logout()"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</div></div></div>
+      </div>
+    </header>
+    <main class="content">
+
+      <!-- DASHBOARD -->
+      <section id="sec-dashboard" class="page-section active">
+        <div class="page-header"><div class="page-header-text"><h2>Faculty Dashboard</h2><p>Overview of your teaching and research activities.</p></div></div>
+        <div class="stat-grid">
+          <div class="stat-card purple"><div class="stat-card-top"><div><div class="stat-value">4</div><div class="stat-label">Courses Taught</div></div><div class="stat-icon"><i class="fa-solid fa-book-open"></i></div></div></div>
+          <div class="stat-card blue"><div class="stat-card-top"><div><div class="stat-value">37</div><div class="stat-label">Total Students</div></div><div class="stat-icon"><i class="fa-solid fa-user-graduate"></i></div></div></div>
+          <div class="stat-card red"><div class="stat-card-top"><div><div class="stat-value">2</div><div class="stat-label">At-Risk Students</div></div><div class="stat-icon"><i class="fa-solid fa-triangle-exclamation"></i></div></div><div class="stat-trend down"><i class="fa-solid fa-arrow-up"></i> Needs attention</div></div>
+          <div class="stat-card green"><div class="stat-card-top"><div><div class="stat-value">3</div><div class="stat-label">Upcoming Meetings</div></div><div class="stat-icon"><i class="fa-solid fa-calendar-days"></i></div></div></div>
+        </div>
+        <div class="grid-2" style="gap:16px">
+          <div class="card"><div class="card-header"><div><div class="card-title"><i class="fa-solid fa-chart-bar"></i> Grade Distribution</div><div class="card-desc">Current semester — Organic Chemistry II</div></div></div><div class="card-body"><div class="chart-wrap"><canvas id="facultyGradeChart"></canvas></div></div></div>
+          <div class="card"><div class="card-header"><div><div class="card-title"><i class="fa-solid fa-chart-pie"></i> Attendance Summary</div><div class="card-desc">All courses this semester</div></div></div><div class="card-body"><div class="chart-wrap"><canvas id="facultyAttendanceChart"></canvas></div></div></div>
+          <div class="card">
+            <div class="card-header"><div class="card-title"><i class="fa-solid fa-triangle-exclamation" style="color:#ef4444"></i> At-Risk Students</div></div>
+            <div class="card-body"><div class="table-wrap"><table><thead><tr><th>Name</th><th>GPA</th><th>Attendance</th><th>Program</th></tr></thead>
+            <tbody id="atRiskTbody"></tbody></table></div></div>
+          </div>
+          <div class="card"><div class="card-header"><div class="card-title"><i class="fa-solid fa-calendar-days"></i> Upcoming Meetings</div></div>
+            <div class="card-body" id="dashMeetings" style="padding:0"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MEETINGS -->
+      <section id="sec-meetings" class="page-section">
+        <div class="page-header"><div class="page-header-text"><h2>Meetings</h2><p>Schedule and manage faculty meetings.</p></div><div class="page-header-actions"><button class="btn btn-primary" onclick="openModal('newMeetingModal')"><i class="fa-solid fa-plus"></i> Schedule Meeting</button></div></div>
+        <div class="stat-grid" style="grid-template-columns:repeat(3,1fr)">
+          <div class="stat-card indigo"><div class="stat-card-top"><div><div class="stat-value">3</div><div class="stat-label">Upcoming</div></div><div class="stat-icon"><i class="fa-solid fa-calendar-days"></i></div></div></div>
+          <div class="stat-card green"><div class="stat-card-top"><div><div class="stat-value">2</div><div class="stat-label">Completed</div></div><div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div></div></div>
+          <div class="stat-card blue"><div class="stat-card-top"><div><div class="stat-value">5</div><div class="stat-label">Total</div></div><div class="stat-icon"><i class="fa-solid fa-users"></i></div></div></div>
+        </div>
+        <div class="card"><div id="meetingsList" style="padding:0"></div></div>
+      </section>
+
+      <!-- VOTING -->
+      <section id="sec-voting" class="page-section">
+        <div class="page-header"><div class="page-header-text"><h2>Faculty Voting</h2><p>Cast your votes on faculty decisions.</p></div></div>
+        <div class="stat-grid" style="grid-template-columns:repeat(3,1fr)">
+          <div class="stat-card blue"><div class="stat-card-top"><div><div class="stat-value">3</div><div class="stat-label">Open Votes</div></div><div class="stat-icon"><i class="fa-solid fa-vote-yea"></i></div></div></div>
+          <div class="stat-card green"><div class="stat-card-top"><div><div class="stat-value">1</div><div class="stat-label">Closed</div></div><div class="stat-icon"><i class="fa-solid fa-lock"></i></div></div></div>
+          <div class="stat-card amber"><div class="stat-card-top"><div><div class="stat-value">4</div><div class="stat-label">Total Items</div></div><div class="stat-icon"><i class="fa-solid fa-list-check"></i></div></div></div>
+        </div>
+        <div id="votingContainer"></div>
+      </section>
+
+      <!-- QUESTION BANK -->
+      <section id="sec-question-bank" class="page-section">
+        <div class="page-header"><div class="page-header-text"><h2>Question Bank</h2><p>Upload and manage exam question repositories.</p></div><div class="page-header-actions"><button class="btn btn-primary" onclick="openModal('uploadQbModal')"><i class="fa-solid fa-upload"></i> Upload Questions</button></div></div>
+        <div class="stat-grid" style="grid-template-columns:repeat(3,1fr)">
+          <div class="stat-card blue"><div class="stat-card-top"><div><div class="stat-value">120</div><div class="stat-label">Total Questions</div></div><div class="stat-icon"><i class="fa-solid fa-file-lines"></i></div></div></div>
+          <div class="stat-card purple"><div class="stat-card-top"><div><div class="stat-value">5</div><div class="stat-label">Question Sets</div></div><div class="stat-icon"><i class="fa-solid fa-book-open"></i></div></div></div>
+          <div class="stat-card indigo"><div class="stat-card-top"><div><div class="stat-value">4</div><div class="stat-label">Courses</div></div><div class="stat-icon"><i class="fa-solid fa-layer-group"></i></div></div></div>
+        </div>
+        <div style="margin-bottom:14px"><div class="search-wrap"><i class="fa-solid fa-magnifying-glass"></i><input class="form-control search-input" id="qbSearch" placeholder="Search by course or topic…" style="width:280px" oninput="filterList('qbSearch','qbList','.list-item')"></div></div>
+        <div class="card"><div id="qbList"></div></div>
+      </section>
+
+      <!-- STUDENTS -->
+      <section id="sec-students" class="page-section">
+        <div class="page-header"><div class="page-header-text"><h2>Student Follow-up</h2><p>Monitor student performance and attendance.</p></div>
+          <div class="page-header-actions">
+            <select class="form-control" id="studentFilter" onchange="filterStudents()" style="height:36px;width:150px"><option value="all">All Students</option><option value="Active">Active</option><option value="At Risk">At Risk</option></select>
+          </div>
+        </div>
+        <div class="grid-3" id="studentsGrid"></div>
+      </section>
+
+      <!-- PROFILE -->
+      <section id="sec-profile" class="page-section">
+        <div class="page-header"><div class="page-header-text"><h2>My Profile</h2><p>Academic and administrative information.</p></div><button class="btn btn-outline"><i class="fa-solid fa-pen"></i> Edit Profile</button></div>
+        <div class="profile-hero"><div class="profile-banner" style="background:linear-gradient(135deg,#4c1d95,#8b5cf6)"></div>
+          <div class="profile-body">
+            <div class="profile-avatar-wrap"><div class="profile-avatar" style="color:#8b5cf6" id="fProfileAvatar">SI</div></div>
+            <div class="profile-name user-name-display"></div><div class="profile-role user-detail-display"></div>
+            <div class="profile-badges"><span class="badge purple">Faculty Member</span><span class="badge outline">Associate Professor</span><span class="badge outline">Chemistry Dept.</span></div>
+          </div>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-card purple"><div class="stat-card-top"><div><div class="stat-value">4</div><div class="stat-label">Courses Taught</div></div><div class="stat-icon"><i class="fa-solid fa-book-open"></i></div></div></div>
+          <div class="stat-card blue"><div class="stat-card-top"><div><div class="stat-value">37</div><div class="stat-label">Students</div></div><div class="stat-icon"><i class="fa-solid fa-users"></i></div></div></div>
+          <div class="stat-card indigo"><div class="stat-card-top"><div><div class="stat-value">12</div><div class="stat-label">Publications</div></div><div class="stat-icon"><i class="fa-solid fa-award"></i></div></div><div class="stat-trend">Peer-reviewed</div></div>
+          <div class="stat-card green"><div class="stat-card-top"><div><div class="stat-value">8</div><div class="stat-label">Years Exp.</div></div><div class="stat-icon"><i class="fa-solid fa-graduation-cap"></i></div></div></div>
+        </div>
+        <div class="grid-2">
+          <div class="card"><div class="card-header"><div class="card-title"><i class="fa-solid fa-circle-user"></i> Personal Info</div></div>
+            <div class="card-body">
+              <div class="form-group"><label class="form-label">Full Name</label><input class="form-control user-name-display" value="Dr. Sara Ibrahim"></div>
+              <div class="form-group"><label class="form-label">Faculty ID</label><input class="form-control" value="F204" readonly></div>
+              <div class="form-group"><label class="form-label">Email</label><input class="form-control" value="sara.ibrahim@sci.nvu.edu" type="email"></div>
+              <div class="form-group"><label class="form-label">Phone</label><input class="form-control" value="+20 100 987 6543" type="tel"></div>
+            </div>
+          </div>
+          <div class="card"><div class="card-header"><div class="card-title"><i class="fa-solid fa-graduation-cap"></i> Academic Details</div></div>
+            <div class="card-body">
+              <div class="info-row"><i class="fa-solid fa-flask"></i><div><div class="info-label">Department</div><div class="info-value">Chemistry</div></div></div>
+              <div class="info-row"><i class="fa-solid fa-award"></i><div><div class="info-label">Rank</div><div class="info-value">Associate Professor</div></div></div>
+              <div class="info-row"><i class="fa-solid fa-microscope"></i><div><div class="info-label">Specialization</div><div class="info-value">Organic & Medicinal Chemistry</div></div></div>
+              <div class="info-row"><i class="fa-solid fa-building"></i><div><div class="info-label">Office</div><div class="info-value">Building B, Room 205</div></div></div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px"><button class="btn btn-outline">Cancel</button><button class="btn btn-primary">Save Changes</button></div>
+      </section>
+
+      <!-- COMPLAINTS -->
+      <section id="sec-complaints" class="page-section">
+        <div class="page-header"><div class="page-header-text"><h2>Complaints</h2><p>Submit and track complaints.</p></div><button class="btn btn-primary" onclick="openModal('fNewComplaintModal')"><i class="fa-solid fa-plus"></i> File Complaint</button></div>
+        <div class="card"><div id="fComplaintsList"></div></div>
+      </section>
+
+      <!-- COMMUNITY -->
+      <section id="sec-community" class="page-section">
+        <div class="page-header"><div class="page-header-text"><h2>Community Services</h2><p>Training, consultations, and lab services.</p></div></div>
+        <div class="tabs-list" id="fCommTabs"><button class="tab-btn active" data-tab="fct-courses" onclick="showTab('fCommTabs','fct-courses')">Training Courses</button><button class="tab-btn" data-tab="fct-labs" onclick="showTab('fCommTabs','fct-labs')">Lab Services</button></div>
+        <div id="fct-courses" class="tab-panel active"><div class="grid-3" id="fCoursesGrid"></div></div>
+        <div id="fct-labs" class="tab-panel"><div class="card"><div class="table-wrap"><table><thead><tr><th>ID</th><th>Lab</th><th>Requester</th><th>Date</th><th>Purpose</th><th>Status</th></tr></thead><tbody id="fLabTbody"></tbody></table></div></div></div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- Modals -->
+<div class="modal-backdrop" id="meetingDetailModal"><div class="modal modal-lg"><div class="modal-header"><span class="modal-title" id="meetingDetailTitle">Meeting Detail</span><button class="modal-close" onclick="closeModal('meetingDetailModal')"><i class="fa-solid fa-xmark"></i></button></div><div class="modal-body" id="meetingDetailBody"></div><div class="modal-footer"><button class="btn btn-primary" onclick="closeModal('meetingDetailModal')">Close</button></div></div></div>
+
+<div class="modal-backdrop" id="newMeetingModal"><div class="modal"><div class="modal-header"><span class="modal-title">Schedule Meeting</span><button class="modal-close" onclick="closeModal('newMeetingModal')"><i class="fa-solid fa-xmark"></i></button></div>
+<div class="modal-body">
+  <div class="form-group"><label class="form-label">Title</label><input class="form-control" placeholder="Meeting title"></div>
+  <div class="form-row"><div class="form-group"><label class="form-label">Date</label><input class="form-control" type="date"></div><div class="form-group"><label class="form-label">Time</label><input class="form-control" type="time"></div></div>
+  <div class="form-group"><label class="form-label">Location</label><select class="form-control"><option>Conference Room A</option><option>Conference Room B</option><option>Dean's Office</option><option>Lecture Hall 1</option></select></div>
+  <div class="form-group"><label class="form-label">Agenda</label><textarea class="form-control" rows="3"></textarea></div>
+</div>
+<div class="modal-footer"><button class="btn btn-outline" onclick="closeModal('newMeetingModal')">Cancel</button><button class="btn btn-primary" onclick="closeModal('newMeetingModal')">Schedule</button></div></div></div>
+
+<div class="modal-backdrop" id="uploadQbModal"><div class="modal"><div class="modal-header"><span class="modal-title">Upload Question Document</span><button class="modal-close" onclick="closeModal('uploadQbModal')"><i class="fa-solid fa-xmark"></i></button></div>
+<div class="modal-body">
+  <div class="form-group"><label class="form-label">Course</label><select class="form-control"><option>Organic Chemistry II</option><option>Physics Lab III</option><option>Mathematical Analysis</option><option>Computer Science Intro</option></select></div>
+  <div class="form-row"><div class="form-group"><label class="form-label">Type</label><select class="form-control"><option>MCQ</option><option>Essay</option><option>Problem Solving</option></select></div><div class="form-group"><label class="form-label">Difficulty</label><select class="form-control"><option>Easy</option><option>Medium</option><option>Hard</option></select></div></div>
+  <div class="upload-zone" id="qbUpload" onclick="document.getElementById('qbFile').click()"><i class="fa-solid fa-upload"></i><p>Drop file here or click to browse</p><span class="upload-hint">PDF, DOCX — max 20MB</span></div><input type="file" id="qbFile" style="display:none">
+</div>
+<div class="modal-footer"><button class="btn btn-outline" onclick="closeModal('uploadQbModal')">Cancel</button><button class="btn btn-primary" onclick="closeModal('uploadQbModal')">Upload</button></div></div></div>
+
+<div class="modal-backdrop" id="studentDetailModal"><div class="modal"><div class="modal-header"><span class="modal-title">Student Detail</span><button class="modal-close" onclick="closeModal('studentDetailModal')"><i class="fa-solid fa-xmark"></i></button></div><div class="modal-body" id="studentDetailBody"></div><div class="modal-footer"><button class="btn btn-primary" onclick="closeModal('studentDetailModal')">Close</button></div></div></div>
+
+<div class="modal-backdrop" id="fNewComplaintModal"><div class="modal"><div class="modal-header"><span class="modal-title">File Complaint</span><button class="modal-close" onclick="closeModal('fNewComplaintModal')"><i class="fa-solid fa-xmark"></i></button></div>
+<div class="modal-body"><div class="form-group"><label class="form-label">Category</label><select class="form-control"><option>Facilities</option><option>HR</option><option>IT</option><option>Equipment</option></select></div><div class="form-group"><label class="form-label">Title</label><input class="form-control" placeholder="Brief description"></div><div class="form-group"><label class="form-label">Details</label><textarea class="form-control" rows="4"></textarea></div></div>
+<div class="modal-footer"><button class="btn btn-outline" onclick="closeModal('fNewComplaintModal')">Cancel</button><button class="btn btn-primary" onclick="closeModal('fNewComplaintModal')">Submit</button></div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="js/data.js"></script><script src="js/auth.js"></script><script src="js/app.js"></script>
+<script>
+initTheme();
+const user = Auth.initPage();
+renderNotifications();
+renderMeetingsList("meetingsList");
+renderVotingItems("votingContainer");
+renderQuestionBank("qbList");
+renderStudentsGrid("studentsGrid");
+renderComplaintsList("fComplaintsList","openFComplaintDetail");
+renderTrainingCourses("fCoursesGrid");
+renderLabReservations("fLabTbody");
+initFacultyCharts();
+initUploadZone("qbUpload");
+
+// At-risk students
+document.getElementById("atRiskTbody").innerHTML = DATA.students.filter(s=>s.status==="At Risk").map(s=>`<tr><td style="font-weight:600">${s.name}</td><td class="${gpaClass(s.gpa)}">${s.gpa}</td><td class="risk-high">${s.attendance}</td><td>${s.program}</td></tr>`).join("");
+
+// Upcoming meetings on dashboard
+document.getElementById("dashMeetings").innerHTML = DATA.meetings.filter(m=>m.status==="Upcoming").map(m=>`<div class="list-item"><div class="list-item-icon indigo"><i class="fa-solid fa-calendar-days"></i></div><div class="list-item-body"><div class="list-item-title">${m.title}</div><div class="list-item-sub">${m.date} · ${m.time} · ${m.location}</div></div></div>`).join("") || "<div class='empty-state'><i class='fa-solid fa-calendar-xmark'></i><p>No upcoming meetings</p></div>";
+
+// Profile avatar
+if(user) { const a=document.getElementById("fProfileAvatar"); if(a) a.textContent=user.name.split(" ").map(n=>n[0]).join("").slice(0,2).toUpperCase(); }
+
+function filterStudents() {
+  const f = document.getElementById("studentFilter").value;
+  document.querySelectorAll("#studentsGrid .card").forEach((c,i) => {
+    const s = DATA.students[i];
+    c.style.display = (f==="all"||s.status===f) ? "" : "none";
+  });
+}
+function openFComplaintDetail(id) {
+  const c=DATA.complaints.find(x=>x.id===id); if(!c) return;
+  // reuse meeting detail modal pattern — show alert for simplicity
+  alert(`Complaint: ${c.title}\nStatus: ${c.status}\n${c.description}`);
+}
+</script>
+</body></html>

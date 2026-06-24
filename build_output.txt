@@ -1,0 +1,12 @@
+﻿node.exe : $ pnpm run typecheck && pnpm -r --if-present run build
+At C:\Users\user\AppData\Roaming\npm\pnpm.ps1:24 char:5
++     & "node$exe"  "$basedir/node_modules/pnpm/bin/pnpm.mjs" $args
++     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ($ pnpm run type...esent run build:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+$ pnpm run typecheck:libs && pnpm -r --filter "./artifacts/**" --filter "./scripts" --if-present run typecheck
+$ tsc --build
+No projects matched the filters "M:\Dr_Romany\artifacts\**" in "M:\Dr_Romany"
+$ tsc -p tsconfig.json --noEmit
+Scope: 5 of 6 workspace projects

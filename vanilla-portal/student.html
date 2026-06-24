@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Science Smart Portal — Student</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<div class="app-layout">
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-logo"><i class="fa-solid fa-flask"></i></div>
+      <div class="sidebar-brand-text"><h2>Science Smart Portal</h2><p>Faculty of Science</p></div>
+    </div>
+    <div class="sidebar-user">
+      <div class="sidebar-user-info">
+        <div class="sidebar-avatar"><span class="sidebar-avatar-text">AH</span></div>
+        <div><div class="sidebar-user-name user-name-display"></div><div class="sidebar-user-detail user-detail-display"></div></div>
+      </div>
+      <span class="role-badge student user-role-badge">Student</span>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-item active" data-section="dashboard" onclick="showSection('dashboard')"><i class="fa-solid fa-table-columns" style="width:16px"></i> Dashboard<i class="fa-solid fa-chevron-right nav-chevron"></i></div>
+      <div class="nav-item" data-section="requests" onclick="showSection('requests')"><i class="fa-solid fa-file-lines" style="width:16px"></i> My Requests</div>
+      <div class="nav-item" data-section="complaints" onclick="showSection('complaints')"><i class="fa-solid fa-triangle-exclamation" style="width:16px"></i> Complaints</div>
+      <div class="nav-item" data-section="reservations" onclick="showSection('reservations')"><i class="fa-solid fa-calendar-days" style="width:16px"></i> Reservations</div>
+      <div class="nav-item" data-section="profile" onclick="showSection('profile')"><i class="fa-solid fa-circle-user" style="width:16px"></i> My Profile</div>
+      <div class="nav-item" data-section="community" onclick="showSection('community')"><i class="fa-solid fa-globe" style="width:16px"></i> Community</div>
+    </nav>
+    <div class="sidebar-footer"><button class="btn-signout" onclick="Auth.logout()"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</button></div>
+  </aside>
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="btn btn-ghost btn-icon btn-mobile-menu" onclick="openSidebar()"><i class="fa-solid fa-bars"></i></button>
+        <div class="topbar-title"><i class="fa-solid fa-graduation-cap" style="color:var(--text-muted)"></i> <span class="topbar-role-text">Student Portal</span></div>
+      </div>
+      <div class="topbar-right">
+        <button class="btn btn-ghost btn-icon" onclick="toggleTheme()"><i class="fa-solid fa-moon" id="themeIcon"></i></button>
+        <div class="notif-btn" style="position:relative">
+          <button class="btn btn-ghost btn-icon" onclick="toggleNotif()" style="position:relative">
+            <i class="fa-solid fa-bell"></i>
+            <span class="notif-badge" id="notifCount" style="position:absolute;top:4px;right:4px;font-size:9px;min-width:16px;height:16px;border-radius:99px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;padding:0 4px"></span>
+          </button>
+          <div class="notif-dropdown" id="notifDropdown"></div>
+        </div>
+        <div style="position:relative">
+          <button class="btn btn-icon" onclick="toggleUserMenu()" style="border-radius:50%;width:34px;height:34px;background:var(--primary-light);color:var(--primary);font-weight:700;font-size:12px"><span class="topbar-avatar-text">AH</span></button>
+          <div class="user-dropdown" id="userDropdown">
+            <div class="user-dropdown-info"><div class="user-dropdown-name user-name-display"></div><div class="user-dropdown-detail user-detail-display"></div></div>
+            <div class="user-dropdown-item danger" onclick="Auth.logout()"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main class="content">
+
+      <!-- ===== DASHBOARD ===== -->
+      <section id="sec-dashboard" class="page-section active">
+        <div class="page-header"><div class="page-header-text"><h2>Student Dashboard</h2><p>Welcome back! Here's your academic overview.</p></div></div>
+        <div class="stat-grid">
+          <div class="stat-card blue"><div class="stat-card-top"><div><div class="stat-value">3.8</div><div class="stat-label">Current GPA</div></div><div class="stat-icon"><i class="fa-solid fa-star"></i></div></div><div class="stat-trend up"><i class="fa-solid fa-arrow-up"></i> Up from 3.6 last semester</div></div>
+          <div class="stat-card green"><div class="stat-card-top"><div><div class="stat-value">4</div><div class="stat-label">Enrolled Courses</div></div><div class="stat-icon"><i class="fa-solid fa-book-open"></i></div></div><div class="stat-trend">This semester</div></div>
+          <div class="stat-card indigo"><div class="stat-card-top"><div><div class="stat-value">95%</div><div class="stat-label">Attendance</div></div><div class="stat-icon"><i class="fa-solid fa-calendar-check"></i></div></div><div class="stat-trend up"><i class="fa-solid fa-arrow-up"></i> Excellent</div></div>
+          <div class="stat-card amber"><div class="stat-card-top"><div><div class="stat-value">118</div><div class="stat-label">Credit Hours</div></div><div class="stat-icon"><i class="fa-solid fa-graduation-cap"></i></div></div><div class="stat-trend">Of 160 required</div></div>
+        </div>
+        <div class="grid-2" style="gap:16px">
+          <div class="card">
+            <div class="card-header"><div><div class="card-title"><i class="fa-solid fa-chart-line"></i> GPA Progress</div><div class="card-desc">Academic performance over 6 semesters</div></div></div>
+            <div class="card-body"><div class="chart-wrap"><canvas id="studentGpaChart"></canvas></div></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title"><i class="fa-solid fa-book-open"></i> Current Courses</div></div>
+            <div class="card-body">
+              <div class="course-row"><div class="course-row-top"><span class="course-name">Organic Chemistry II</span><span class="course-grade">A (92)</span></div><div class="progress"><div class="progress-bar blue" style="width:92%"></div></div></div>
+              <div class="course-row"><div class="course-row-top"><span class="course-name">Mathematical Analysis III</span><span class="course-grade">B+ (88)</span></div><div class="progress"><div class="progress-bar green" style="width:88%"></div></div></div>
+              <div class="course-row"><div class="course-row-top"><span class="course-name">Physics Lab III</span><span class="course-grade">A- (90)</span></div><div class="progress"><div class="progress-bar indigo" style="width:90%"></div></div></div>
+              <div class="course-row"><div class="course-row-top"><span class="course-name">Computer Science Intro</span><span class="course-grade">B (84)</span></div><div class="progress"><div class="progress-bar amber" style="width:84%"></div></div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title"><i class="fa-solid fa-calendar-days"></i> Upcoming Events</div></div>
+            <div class="card-body">
+              <div class="event-card"><div class="event-title">Organic Chemistry Mid-term Exam</div><div class="event-meta"><i class="fa-solid fa-calendar-days"></i> Apr 2, 2024 &nbsp;·&nbsp; <i class="fa-solid fa-clock"></i> 10:00 AM &nbsp;·&nbsp; Hall 3</div></div>
+              <div class="event-card" style="border-left-color:#8b5cf6"><div class="event-title">Physics Lab Practical</div><div class="event-meta"><i class="fa-solid fa-calendar-days"></i> Apr 5, 2024 &nbsp;·&nbsp; <i class="fa-solid fa-clock"></i> 2:00 PM &nbsp;·&nbsp; Physics Lab B</div></div>
+              <div class="event-card" style="border-left-color:#10b981"><div class="event-title">Annual Science Day Registration Deadline</div><div class="event-meta"><i class="fa-solid fa-calendar-days"></i> Apr 3, 2024</div></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><div class="card-title"><i class="fa-solid fa-chart-pie"></i> Semester Summary</div></div>
+            <div class="card-body">
+              <div class="acad-grid" style="grid-template-columns:1fr 1fr;gap:12px">
+                <div class="acad-box"><div class="acad-val">3.8</div><div class="acad-lbl">Semester GPA</div></div>
+                <div class="acad-box"><div class="acad-val">16</div><div class="acad-lbl">Credit Hours</div></div>
+                <div class="acad-box"><div class="acad-val">2</div><div class="acad-lbl">Pending Requests</div></div>
+                <div class="acad-box"><div class="acad-val">1</div><div class="acad-lbl">Open Complaints</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== REQUESTS ===== -->
+      <section id="sec-requests" class="page-section">
+        <div class="page-header">
+          <div class="page-header-text"><h2>My Requests</h2><p>Submit and track academic requests.</p></div>
+          <div class="page-header-actions"><button class="btn btn-primary" onclick="openModal('newRequestModal')"><i class="fa-solid fa-plus"></i> New Request</button></div>
+        </div>
+        <div class="stat-grid" style="grid-template-columns:repeat(3,1fr)">
+          <div class="stat-card amber"><div class="stat-card-top"><div><div class="stat-value">2</div><div class="stat-label">Pending</div></div><div class="stat-icon"><i class="fa-solid fa-clock"></i></div></div></div>
+          <div class="stat-card green"><div class="stat-card-top"><div><div class="stat-value">4</div><div class="stat-label">Approved</div></div><div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div></div></div>
+          <div class="stat-card red"><div class="stat-card-top"><div><div class="stat-value">1</div><div class="stat-label">Rejected</div></div><div class="stat-icon"><i class="fa-solid fa-circle-xmark"></i></div></div></div>
+        </div>
+        <div class="card">
+          <div class="card-header" style="padding-bottom:14px">
+            <div class="card-title"><i class="fa-solid fa-file-lines"></i> Request History</div>
+            <div class="search-wrap"><i class="fa-solid fa-magnifying-glass"></i><input class="form-control search-input" id="reqSearch" placeholder="Search requests…" oninput="filterTable('reqSearch','reqTbody')" style="width:220px;height:36px"></div>
+          </div>
+          <div class="card-body" style="padding-top:0">
+            <div class="table-wrap">
+              <table><thead><tr><th>ID</th><th>Type</th><th>Status</th><th>Date</th><th>Notes</th></tr></thead>
+              <tbody id="reqTbody"></tbody></table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== COMPLAINTS ===== -->
+      <section id="sec-complaints" class="page-section">
+        <div class="page-header">
+          <div class="page-header-text"><h2>Complaints</h2><p>Submit and track your complaints.</p></div>
+          <div class="page-header-actions"><button class="btn btn-primary" onclick="openModal('newComplaintModal')"><i class="fa-solid fa-plus"></i> File Complaint</button></div>
+        </div>
+        <div class="stat-grid" style="grid-template-columns:repeat(3,1fr)">
+          <div class="stat-card amber"><div class="stat-card-top"><div><div class="stat-value">3</div><div class="stat-label">Pending</div></div><div class="stat-icon"><i class="fa-solid fa-clock"></i></div></div></div>
+          <div class="stat-card blue"><div class="stat-card-top"><div><div class="stat-value">2</div><div class="stat-label">Under Review</div></div><div class="stat-icon"><i class="fa-solid fa-magnifying-glass"></i></div></div></div>
+          <div class="stat-card green"><div class="stat-card-top"><div><div class="stat-value">2</div><div class="stat-label">Resolved</div></div><div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div></div></div>
+        </div>
+        <div class="card"><div id="complaintsList"></div></div>
+      </section>
+
+      <!-- ===== RESERVATIONS ===== -->
+      <section id="sec-reservations" class="page-section">
+        <div class="page-header">
+          <div class="page-header-text"><h2>Reservations</h2><p>Book labs and facilities.</p></div>
+          <div class="page-header-actions"><button class="btn btn-primary" onclick="openModal('newResModal')"><i class="fa-solid fa-plus"></i> New Reservation</button></div>
+        </div>
+        <div class="stat-grid" style="grid-template-columns:repeat(3,1fr)">
+          <div class="stat-card green"><div class="stat-card-top"><div><div class="stat-value">3</div><div class="stat-label">Confirmed</div></div><div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div></div></div>
+          <div class="stat-card amber"><div class="stat-card-top"><div><div class="stat-value">2</div><div class="stat-label">Pending</div></div><div class="stat-icon"><i class="fa-solid fa-clock"></i></div></div></div>
+          <div class="stat-card red"><div class="stat-card-top"><div><div class="stat-value">1</div><div class="stat-label">Cancelled</div></div><div class="stat-icon"><i class="fa-solid fa-circle-xmark"></i></div></div></div>
+        </div>
+        <div class="grid-3" id="resGrid"></div>
+      </section>
+
+      <!-- ===== PROFILE ===== -->
+      <section id="sec-profile" class="page-section">
+        <div class="page-header"><div class="page-header-text"><h2>My Profile</h2><p>Your academic information.</p></div><button class="btn btn-outline"><i class="fa-solid fa-pen"></i> Edit Profile</button></div>
+        <div class="profile-hero">
+          <div class="profile-banner"></div>
+          <div class="profile-body">
+            <div class="profile-avatar-wrap">
+              <div class="profile-avatar user-name-display" id="profileAvatar" style="font-size:26px;font-weight:700;color:var(--primary)">AH</div>
+              <div style="display:flex;gap:6px"><button class="btn btn-outline btn-sm">Change Photo</button></div>
+            </div>
+            <div class="profile-name user-name-display"></div>
+            <div class="profile-role user-detail-display"></div>
+            <div class="profile-badges"><span class="badge blue">Student</span><span class="badge outline">Chemistry</span><span class="badge outline">Level 3</span></div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card"><div class="card-header"><div class="card-title"><i class="fa-solid fa-circle-user"></i> Personal Info</div></div>
+            <div class="card-body">
+              <div class="info-row"><i class="fa-solid fa-id-card"></i><div><div class="info-label">Student ID</div><div class="info-value">20210045</div></div></div>
+              <div class="info-row"><i class="fa-solid fa-envelope"></i><div><div class="info-label">Email</div><div class="info-value">ahmed.hassan@sci.nvu.edu</div></div></div>
+              <div class="info-row"><i class="fa-solid fa-phone"></i><div><div class="info-label">Phone</div><div class="info-value">+20 100 123 4567</div></div></div>
+              <div class="info-row"><i class="fa-solid fa-location-dot"></i><div><div class="info-label">Address</div><div class="info-value">Kharga, New Valley</div></div></div>
+            </div>
+          </div>
+          <div class="card"><div class="card-header"><div class="card-title"><i class="fa-solid fa-graduation-cap"></i> Academic Details</div></div>
+            <div class="card-body">
+              <div class="info-row"><i class="fa-solid fa-flask"></i><div><div class="info-label">Department</div><div class="info-value">Chemistry</div></div></div>
+              <div class="info-row"><i class="fa-solid fa-layer-group"></i><div><div class="info-label">Year / Level</div><div class="info-value">Year 3</div></div></div>
+              <div class="info-row"><i class="fa-solid fa-star"></i><div><div class="info-label">Cumulative GPA</div><div class="info-value" style="color:#10b981;font-size:16px">3.8 / 4.0</div></div></div>
+              <div class="info-row"><i class="fa-solid fa-clock-rotate-left"></i><div><div class="info-label">Enrollment Date</div><div class="info-value">Sep 2021</div></div></div>
+              <div class="info-row"><i class="fa-solid fa-graduation-cap"></i><div><div class="info-label">Expected Graduation</div><div class="info-value">Jun 2025</div></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <div class="card-header"><div class="card-title"><i class="fa-solid fa-chart-simple"></i> Academic Statistics</div></div>
+          <div class="card-body">
+            <div class="acad-grid">
+              <div class="acad-box"><div class="acad-val">3.8</div><div class="acad-lbl">Cumulative GPA</div></div>
+              <div class="acad-box"><div class="acad-val">118</div><div class="acad-lbl">Credit Hours</div></div>
+              <div class="acad-box"><div class="acad-val">95%</div><div class="acad-lbl">Attendance Rate</div></div>
+              <div class="acad-box"><div class="acad-val">5</div><div class="acad-lbl">Semesters Completed</div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== COMMUNITY ===== -->
+      <section id="sec-community" class="page-section">
+        <div class="page-header"><div class="page-header-text"><h2>Community Services</h2><p>Training courses, consultations, and lab services.</p></div></div>
+        <div class="tabs-list" id="communityTabs">
+          <button class="tab-btn active" data-tab="tab-courses" onclick="showTab('communityTabs','tab-courses')">Training Courses</button>
+          <button class="tab-btn" data-tab="tab-consult" onclick="showTab('communityTabs','tab-consult')">Consultations</button>
+          <button class="tab-btn" data-tab="tab-labs" onclick="showTab('communityTabs','tab-labs')">Lab Services</button>
+        </div>
+        <div id="tab-courses" class="tab-panel active"><div class="grid-3" id="coursesGrid" style="margin-bottom:20px"></div></div>
+        <div id="tab-consult" class="tab-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><h3 style="font-size:14px;font-weight:600">Academic Consultations</h3><button class="btn btn-primary btn-sm" onclick="openModal('newConsultModal')"><i class="fa-solid fa-plus"></i> Request</button></div>
+          <div class="card"><div id="consultList"></div></div>
+        </div>
+        <div id="tab-labs" class="tab-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><h3 style="font-size:14px;font-weight:600">External Lab Services</h3><button class="btn btn-primary btn-sm" onclick="openModal('newLabModal')"><i class="fa-solid fa-plus"></i> Reserve Lab</button></div>
+          <div class="card"><div class="table-wrap"><table><thead><tr><th>ID</th><th>Lab</th><th>Requester</th><th>Date</th><th>Purpose</th><th>Status</th></tr></thead><tbody id="labTbody"></tbody></table></div></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ===== MODALS ===== -->
+<div class="modal-backdrop" id="newRequestModal">
+  <div class="modal"><div class="modal-header"><span class="modal-title">New Academic Request</span><button class="modal-close" onclick="closeModal('newRequestModal')"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="modal-body">
+    <div class="form-group"><label class="form-label">Request Type</label><select class="form-control"><option>Enrollment Certificate</option><option>Grade Statement</option><option>Course Withdrawal</option><option>Study Postponement</option><option>Subject Excuse</option></select></div>
+    <div class="form-group"><label class="form-label">Reason / Notes</label><textarea class="form-control" rows="3" placeholder="Explain the reason for this request…"></textarea></div>
+    <div class="form-group"><label class="form-label">Supporting Document (optional)</label><div class="upload-zone" id="reqUpload" onclick="document.getElementById('reqFile').click()"><i class="fa-solid fa-upload"></i><p>Click to attach a document</p><span class="upload-hint">PDF, DOCX — max 5MB</span></div><input type="file" id="reqFile" style="display:none"></div>
+  </div>
+  <div class="modal-footer"><button class="btn btn-outline" onclick="closeModal('newRequestModal')">Cancel</button><button class="btn btn-primary" onclick="closeModal('newRequestModal')">Submit Request</button></div></div>
+</div>
+
+<div class="modal-backdrop" id="newComplaintModal">
+  <div class="modal"><div class="modal-header"><span class="modal-title">File a Complaint</span><button class="modal-close" onclick="closeModal('newComplaintModal')"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="modal-body">
+    <div class="form-group"><label class="form-label">Category</label><select class="form-control"><option>Academic</option><option>Facilities</option><option>Equipment</option><option>IT</option><option>Administration</option></select></div>
+    <div class="form-group"><label class="form-label">Title</label><input class="form-control" placeholder="Brief description"></div>
+    <div class="form-group"><label class="form-label">Details</label><textarea class="form-control" rows="4" placeholder="Full description of the issue…"></textarea></div>
+  </div>
+  <div class="modal-footer"><button class="btn btn-outline" onclick="closeModal('newComplaintModal')">Cancel</button><button class="btn btn-primary" onclick="closeModal('newComplaintModal')">Submit</button></div></div>
+</div>
+
+<div class="modal-backdrop" id="complaintDetailModal">
+  <div class="modal modal-lg"><div class="modal-header"><span class="modal-title" id="complaintDetailTitle">Complaint Detail</span><button class="modal-close" onclick="closeModal('complaintDetailModal')"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="modal-body" id="complaintDetailBody"></div>
+  <div class="modal-footer"><button class="btn btn-primary" onclick="closeModal('complaintDetailModal')">Close</button></div></div>
+</div>
+
+<div class="modal-backdrop" id="newResModal">
+  <div class="modal"><div class="modal-header"><span class="modal-title">New Reservation</span><button class="modal-close" onclick="closeModal('newResModal')"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="modal-body">
+    <div class="form-group"><label class="form-label">Facility</label><select class="form-control"><option>Chemistry Lab A</option><option>Physics Lab B</option><option>Computer Lab 2</option><option>Seminar Room 1</option><option>Conference Hall</option></select></div>
+    <div class="form-group"><label class="form-label">Date</label><input class="form-control" type="date"></div>
+    <div class="form-row"><div class="form-group"><label class="form-label">From</label><input class="form-control" type="time"></div><div class="form-group"><label class="form-label">To</label><input class="form-control" type="time"></div></div>
+    <div class="form-group"><label class="form-label">Purpose</label><input class="form-control" placeholder="Reason for reservation"></div>
+  </div>
+  <div class="modal-footer"><button class="btn btn-outline" onclick="closeModal('newResModal')">Cancel</button><button class="btn btn-primary" onclick="closeModal('newResModal')">Reserve</button></div></div>
+</div>
+
+<div class="modal-backdrop" id="newConsultModal">
+  <div class="modal"><div class="modal-header"><span class="modal-title">Request Consultation</span><button class="modal-close" onclick="closeModal('newConsultModal')"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="modal-body">
+    <div class="form-group"><label class="form-label">Topic</label><input class="form-control" placeholder="What do you need guidance on?"></div>
+    <div class="form-group"><label class="form-label">Preferred Advisor</label><select class="form-control"><option>Dr. Sara Ibrahim — Chemistry</option><option>Dr. Ahmed Farouk — Physics</option><option>Dr. Nadia Khalil — Mathematics</option></select></div>
+    <div class="form-group"><label class="form-label">Preferred Date</label><input class="form-control" type="date"></div>
+    <div class="form-group"><label class="form-label">Additional Notes</label><textarea class="form-control" rows="3"></textarea></div>
+  </div>
+  <div class="modal-footer"><button class="btn btn-outline" onclick="closeModal('newConsultModal')">Cancel</button><button class="btn btn-primary" onclick="closeModal('newConsultModal')">Submit</button></div></div>
+</div>
+
+<div class="modal-backdrop" id="newLabModal">
+  <div class="modal"><div class="modal-header"><span class="modal-title">Reserve Lab</span><button class="modal-close" onclick="closeModal('newLabModal')"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="modal-body">
+    <div class="form-group"><label class="form-label">Laboratory</label><select class="form-control"><option>Analytical Chemistry Lab</option><option>Microbiology Lab</option><option>Physics Testing Lab</option><option>Environmental Analysis Lab</option></select></div>
+    <div class="form-group"><label class="form-label">Organization</label><input class="form-control" placeholder="Your organization"></div>
+    <div class="form-row"><div class="form-group"><label class="form-label">Date</label><input class="form-control" type="date"></div><div class="form-group"><label class="form-label">Duration (days)</label><input class="form-control" type="number" min="1" value="1"></div></div>
+    <div class="form-group"><label class="form-label">Purpose</label><textarea class="form-control" rows="3"></textarea></div>
+  </div>
+  <div class="modal-footer"><button class="btn btn-outline" onclick="closeModal('newLabModal')">Cancel</button><button class="btn btn-primary" onclick="closeModal('newLabModal')">Submit</button></div></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="js/data.js"></script><script src="js/auth.js"></script><script src="js/app.js"></script>
+<script>
+initTheme();
+const user = Auth.initPage();
+renderNotifications();
+renderRequestsTable("reqTbody");
+renderComplaintsList("complaintsList", "openComplaintDetail");
+renderReservationsGrid("resGrid");
+renderTrainingCourses("coursesGrid");
+renderConsultations("consultList");
+renderLabReservations("labTbody");
+initStudentCharts();
+initUploadZone("reqUpload");
+
+// Profile avatar initials
+if(user) {
+  const av = document.getElementById("profileAvatar");
+  if(av) av.textContent = user.name.split(" ").map(n=>n[0]).join("").slice(0,2).toUpperCase();
+}
+
+function openComplaintDetail(id) {
+  const c = DATA.complaints.find(x=>x.id===id);
+  if(!c) return;
+  document.getElementById("complaintDetailTitle").textContent = c.title;
+  document.getElementById("complaintDetailBody").innerHTML = `
+    <div style="display:flex;gap:8px;align-items:center;margin-bottom:12px">${badge(c.status)}<span class="badge outline">${c.category}</span><span style="font-size:11px;color:var(--text-muted)">${c.date}</span></div>
+    <p style="font-size:13px;margin-bottom:16px">${c.description}</p>
+    <div style="font-size:13px;font-weight:600;margin-bottom:10px">Status Timeline</div>
+    <div class="timeline">${c.timeline.map(t=>`<div class="timeline-item"><div class="timeline-dot"><i class="fa-solid fa-circle-dot" style="font-size:10px"></i></div><div class="timeline-content"><div class="timeline-event">${t.event}</div><div class="timeline-actor">${t.actor}</div><div class="timeline-date">${t.date}</div></div></div>`).join("")}</div>`;
+  openModal("complaintDetailModal");
+}
+</script>
+</body></html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Science Smart Portal — Admin</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<div class="app-layout">
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand"><div class="sidebar-logo"><i class="fa-solid fa-flask"></i></div><div class="sidebar-brand-text"><h2>Science Smart Portal</h2><p>Faculty of Science</p></div></div>
+    <div class="sidebar-user"><div class="sidebar-user-info"><div class="sidebar-avatar"><span class="sidebar-avatar-text">KO</span></div><div><div class="sidebar-user-name user-name-display"></div><div class="sidebar-user-detail user-detail-display"></div></div></div><span class="role-badge admin user-role-badge">Admin</span></div>
+    <nav class="sidebar-nav">
+      <div class="nav-item active" data-section="dashboard" onclick="showSection('dashboard')"><i class="fa-solid fa-table-columns" style="width:16px"></i> Dashboard<i class="fa-solid fa-chevron-right nav-chevron"></i></div>
+      <div class="nav-item" data-section="approvals" onclick="showSection('approvals')"><i class="fa-solid fa-clipboard-check" style="width:16px"></i> Approvals</div>
+      <div class="nav-item" data-section="decisions" onclick="showSection('decisions')"><i class="fa-solid fa-gavel" style="width:16px"></i> Decisions</div>
+      <div class="nav-item" data-section="reports" onclick="showSection('reports')"><i class="fa-solid fa-chart-bar" style="width:16px"></i> Reports</div>
+      <div class="nav-item" data-section="system" onclick="showSection('system')"><i class="fa-solid fa-gear" style="width:16px"></i> System</div>
+      <div class="nav-item" data-section="complaints" onclick="showSection('complaints')"><i class="fa-solid fa-triangle-exclamation" style="width:16px"></i> Complaints</div>
+      <div class="nav-item" data-section="reservations" onclick="showSection('reservations')"><i class="fa-solid fa-calendar-days" style="width:16px"></i> Reservations</div>
+      <div class="nav-item" data-section="meetings" onclick="showSection('meetings')"><i class="fa-solid fa-users" style="width:16px"></i> Meetings</div>
+      <div class="nav-item" data-section="community" onclick="showSection('community')"><i class="fa-solid fa-globe" style="width:16px"></i> Community</div>
+    </nav>
+    <div class="sidebar-footer"><button class="btn-signout" onclick="Auth.logout()"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</button></div>
+  </aside>
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="btn btn-ghost btn-icon btn-mobile-menu" onclick="openSidebar()"><i class="fa-solid fa-bars"></i></button>
+        <div class="topbar-title"><i class="fa-solid fa-shield-halved" style="color:var(--text-muted)"></i> <span class="topbar-role-text">Admin Portal</span></div>
+      </div>
+      <div class="topbar-right">
+        <button class="btn btn-ghost btn-icon" onclick="toggleTheme()"><i class="fa-solid fa-moon" id="themeIcon"></i></button>
+        <div class="notif-btn" style="position:relative"><button class="btn btn-ghost btn-icon" onclick="toggleNotif()" style="position:relative"><i class="fa-solid fa-bell"></i><span class="notif-badge" id="notifCount" style="position:absolute;top:4px;right:4px;font-size:9px;min-width:16px;height:16px;border-radius:99px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;padding:0 4px"></span></button><div class="notif-dropdown" id="notifDropdown"></div></div>
+        <div style="position:relative"><button class="btn btn-icon" onclick="toggleUserMenu()" style="border-radius:50%;width:34px;height:34px;background:rgba(239,68,68,0.12);color:#dc2626;font-weight:700;font-size:12px"><span class="topbar-avatar-text">KO</span></button><div class="user-dropdown" id="userDropdown"><div class="user-dropdown-info"><div class="user-dropdown-name user-name-display"></div><div class="user-dropdown-detail user-detail-display"></div></div><div class="user-dropdown-item danger" onclick="Auth.logout()"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</div></div></div>
+      </div>
+    </header>
+    <main class="content">
+
+      <!-- DASHBOARD -->
+      <section id="sec-dashboard" class="page-section active">
+        <div class="page-header"><div class="page-header-text"><h2>Admin Dashboard</h2><p>System-wide overview and management.</p></div></div>
+        <div class="stat-grid">
+          <div class="stat-card blue"><div class="stat-card-top"><div><div class="stat-value">1,247</div><div class="stat-label">Total Students</div></div><div class="stat-icon"><i class="fa-solid fa-user-graduate"></i></div></div><div class="stat-trend up"><i class="fa-solid fa-arrow-up"></i> +12% vs last year</div></div>
+          <div class="stat-card purple"><div class="stat-card-top"><div><div class="stat-value">78</div><div class="stat-label">Faculty Members</div></div><div class="stat-icon"><i class="fa-solid fa-chalkboard-user"></i></div></div></div>
+          <div class="stat-card amber"><div class="stat-card-top"><div><div class="stat-value">5</div><div class="stat-label">Pending Approvals</div></div><div class="stat-icon"><i class="fa-solid fa-clock"></i></div></div><div class="stat-trend">Awaiting action</div></div>
+          <div class="stat-card green"><div class="stat-card-top"><div><div class="stat-value">67</div><div class="stat-label">Requests This Month</div></div><div class="stat-icon"><i class="fa-solid fa-file-lines"></i></div></div><div class="stat-trend up"><i class="fa-solid fa-arrow-up"></i> +24% vs last month</div></div>
+        </div>
+        <div class="grid-2" style="gap:16px">
+          <div class="card col-span-2"><div class="card-header"><div><div class="card-title"><i class="fa-solid fa-chart-column"></i> Portal Activity Overview</div><div class="card-desc">Requests, complaints, and reservations over 12 months</div></div></div><div class="card-body"><div class="chart-wrap" style="height:240px"><canvas id="adminBarChart"></canvas></div></div></div>
+          <div class="card"><div class="card-header"><div><div class="card-title"><i class="fa-solid fa-chart-pie"></i> Service Distribution</div></div></div><div class="card-body"><div class="chart-wrap"><canvas id="adminPieChart"></canvas></div></div></div>
+          <div class="card"><div class="card-header"><div class="card-title"><i class="fa-solid fa-clock"></i> Pending Approval Queue</div></div>
+            <div id="adminApprovalQueue" style="padding:0"></div>
+          </div>
+          <div class="card col-span-2"><div class="card-header"><div class="card-title"><i class="fa-solid fa-clock-rotate-left"></i> System Activity Feed</div></div><div class="card-body" id="adminActivity"></div></div>
+        </div>
+      </section>
+
+      <!-- APPROVALS -->
+      <section id="sec-approvals" class="page-section">
+        <div class="page-header"><div class="page-header-text"><h2>Approvals Management</h2><p>Review and process pending requests.</p></div></div>
+        <div class="stat-grid" style="grid-template-columns:repeat(3,1fr)">
+          <div class="stat-card amber"><div class="stat-card-top"><div><div class="stat-value">5</div><div class="stat-label">Pending</div></div><div class="stat-icon"><i class="fa-solid fa-clock"></i></div></div><div class="stat-trend">Awaiting action</div></div>
+          <div class="stat-card green"><div class="stat-card-top"><div><div class="stat-value">2</div><div class="stat-label">Approved</div></div><div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div></div><div class="stat-trend up"><i class="fa-solid fa-arrow-up"></i> This cycle</div></div>
+          <div class="stat-card red"><div class="stat-card-top"><div><div class="stat-value">1</div><div class="stat-label">Rejected</div></div><div class="stat-icon"><i class="fa-solid fa-circle-xmark"></i></div></div></div>
+        </div>
+        <div class="card">
+          <div class="card-header" style="padding-bottom:14px"><div class="card-title"><i class="fa-solid fa-clipboard-check"></i> Approval Queue</div>
+            <div class="search-wrap"><i class="fa-solid fa-magnifying-glass"></i><input class="form-control search-input" id="approvalSearch" placeholder="Search…" style="width:200px;height:36px" oninput="filterTable('approvalSearch','approvalTbody')"></div>
+          </div>
+          <div class="card-body" style="padding-top:0"><div class="table-wrap"><table>
+            <thead><tr><th>ID</th><th>Requester</th><th>Type</th><th>Submitted</th><th>Priority</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="approvalTbody"></tbody>
+          </table></div></div>
+        </div>
+      </section>
+
+      <!-- DECISIONS -->
+      <section id="sec-decisions" class="page-section">
+        <div class="page-header"><div class="page-header-text"><h2>Decisions</h2><p>Faculty and administrative decisions.</p></div><button class="btn btn-primary" onclick="openModal('newDecisionModal')"><i class="fa-solid fa-plus"></i> New Decision</button></div>
+        <div class="card"><div id="decisionsList"></div></div>
+      </section>
+
+      <!-- REPORTS -->
+      <section id="sec-reports" class="page-section">
+        <div class="page-header"><div class="page-header-text"><h2>Reports</h2><p>Generate and export system reports.</p></div>
+          <div class="page-header-actions"><select class="form-control" style="height:36px;width:150px"><option>This Month</option><option>This Quarter</option><option>This Year</option></select><button class="btn btn-primary"><i class="fa-solid fa-file-arrow-down"></i> Export</button></div>
+        </div>
+        <div class="grid-2" style="gap:16px;margin-bottom:20px">
+          <div class="card"><div class="card-header"><div><div class="card-title"><i class="fa-solid fa-chart-column"></i> Requests vs Complaints</div><div class="card-desc">Last 6 months</div></div></div><div class="card-body"><div class="chart-wrap"><canvas id="adminReportBarChart"></canvas></div></div></div>
+          <div class="card"><div class="card-header"><div><div class="card-title"><i class="fa-solid fa-chart-pie"></i> Approval Rate</div></div></div><div class="card-body"><div class="chart-wrap"><canvas id="adminReportPieChart"></canvas></div></div></div>
+        </div>
+        <div class="card"><div class="card-header"><div class="card-title"><i class="fa-solid fa-file-lines"></i> Available Reports</div></div>
+          <div class="card-body" id="adminReportsList"></div>
+        </div>
+      </section>
+
+      <!-- SYSTEM -->
+      <section id="sec-system" class="page-section">
+        <div class="page-header"><div class="page-header-text"><h2>System Settings</h2><p>Portal configuration and monitoring.</p></div></div>
+        <div class="grid-2" style="gap:16px">
+          <div class="card"><div class="card-header"><div class="card-title"><i class="fa-solid fa-server"></i> System Status</div></div>
+            <div class="card-body">
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)"><div style="display:flex;align-items:center;gap:8px;font-size:13px"><i class="fa-solid fa-circle" style="font-size:8px;color:#10b981"></i>Web Server</div><span class="badge Confirmed">Online</span></div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)"><div style="display:flex;align-items:center;gap:8px;font-size:13px"><i class="fa-solid fa-circle" style="font-size:8px;color:#10b981"></i>Database</div><span class="badge Confirmed">Online</span></div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)"><div style="display:flex;align-items:center;gap:8px;font-size:13px"><i class="fa-solid fa-circle" style="font-size:8px;color:#10b981"></i>Email Service</div><span class="badge Confirmed">Online</span></div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)"><div style="display:flex;align-items:center;gap:8px;font-size:13px"><i class="fa-solid fa-circle" style="font-size:8px;color:#f59e0b"></i>File Storage</div><span class="badge Pending">Warning</span></div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0"><div style="display:flex;align-items:center;gap:8px;font-size:13px"><i class="fa-solid fa-circle" style="font-size:8px;color:#10b981"></i>Backup Service</div><span class="badge Confirmed">Online</span></div>
+            </div>
+          </div>
+          <div class="card"><div class="card-header"><div class="card-title"><i class="fa-solid fa-chart-simple"></i> Usage Statistics</div></div>
+            <div class="card-body">
+              <div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><span style="color:var(--text-muted)">Database Size</span><span style="font-weight:600">2.4 GB</span></div><div class="progress"><div class="progress-bar blue" style="width:48%"></div></div></div>
+              <div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><span style="color:var(--text-muted)">Storage Used</span><span style="font-weight:600">18.2 GB</span></div><div class="progress"><div class="progress-bar green" style="width:36%"></div></div></div>
+              <div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><span style="color:var(--text-muted)">API Calls Today</span><span style="font-weight:600">1,847</span></div><div class="progress"><div class="progress-bar purple" style="width:74%"></div></div></div>
+              <div style="margin-bottom:14px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px"><span style="color:var(--text-muted)">Active Sessions</span><span style="font-weight:600">34</span></div><div class="progress"><div class="progress-bar amber" style="width:68%"></div></div></div>
+            </div>
+          </div>
+          <div class="card"><div class="card-header"><div class="card-title"><i class="fa-solid fa-users-gear"></i> User Management</div><button class="btn btn-primary btn-sm" onclick="openModal('newUserModal')"><i class="fa-solid fa-plus"></i> Add User</button></div>
+            <div class="card-body">
+              <div class="table-wrap"><table><thead><tr><th>Role</th><th>Count</th><th>Active</th></tr></thead>
+              <tbody>
+                <tr><td style="font-weight:500">Students</td><td>1,247</td><td class="gpa-high">1,198</td></tr>
+                <tr><td style="font-weight:500">Faculty</td><td>78</td><td class="gpa-high">75</td></tr>
+                <tr><td style="font-weight:500">Employees</td><td>34</td><td class="gpa-high">32</td></tr>
+                <tr><td style="font-weight:500">Admins</td><td>5</td><td class="gpa-high">5</td></tr>
+                <tr><td style="font-weight:500">Visitors</td><td>—</td><td>—</td></tr>
+              </tbody></table>
+            </div></div>
+          </div>
+          <div class="card"><div class="card-header"><div class="card-title"><i class="fa-solid fa-shield-halved"></i> Security Settings</div></div>
+            <div class="card-body">
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border);font-size:13px"><span style="color:var(--text-muted)">Two-Factor Authentication</span><span style="font-weight:600">Enabled</span></div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border);font-size:13px"><span style="color:var(--text-muted)">Session Timeout</span><span style="font-weight:600">30 minutes</span></div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border);font-size:13px"><span style="color:var(--text-muted)">Password Policy</span><span style="font-weight:600">Strong</span></div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border);font-size:13px"><span style="color:var(--text-muted)">Audit Logging</span><span style="font-weight:600">Enabled</span></div>
+              <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;font-size:13px"><span style="color:var(--text-muted)">Last Backup</span><span style="font-weight:600">Today, 3:00 AM</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMPLAINTS -->
+      <section id="sec-complaints" class="page-section">
+        <div class="page-header"><div class="page-header-text"><h2>Complaint Management</h2><p>Review and manage all complaints.</p></div></div>
+        <div class="stat-grid" style="grid-template-columns:repeat(4,1fr)">
+          <div class="stat-card amber"><div class="stat-card-top"><div><div class="stat-value">3</div><div class="stat-label">Pending</div></div><div class="stat-icon"><i class="fa-solid fa-clock"></i></div></div></div>
+          <div class="stat-card blue"><div class="stat-card-top"><div><div class="stat-value">2</div><div class="stat-label">Under Review</div></div><div class="stat-icon"><i class="fa-solid fa-magnifying-glass"></i></div></div></div>
+          <div class="stat-card green"><div class="stat-card-top"><div><div class="stat-value">2</div><div class="stat-label">Resolved</div></div><div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div></div></div>
+          <div class="stat-card red"><div class="stat-card-top"><div><div class="stat-value">1</div><div class="stat-label">Closed</div></div><div class="stat-icon"><i class="fa-solid fa-lock"></i></div></div></div>
+        </div>
+        <div class="card"><div id="aComplaintsList"></div></div>
+      </section>
+
+      <!-- RESERVATIONS -->
+      <section id="sec-reservations" class="page-section">
+        <div class="page-header"><div class="page-header-text"><h2>Reservations</h2><p>Manage all facility reservations.</p></div><button class="btn btn-primary" onclick="openModal('aNewResModal')"><i class="fa-solid fa-plus"></i> New</button></div>
+        <div class="grid-3" id="aResGrid"></div>
+      </section>
+
+      <!-- MEETINGS -->
+      <section id="sec-meetings" class="page-section">
+        <div class="page-header"><div class="page-header-text"><h2>Meetings</h2><p>All faculty meetings.</p></div><button class="btn btn-primary" onclick="openModal('aMeetingModal')"><i class="fa-solid fa-plus"></i> Schedule</button></div>
+        <div class="card"><div id="aMeetingsList"></div></div>
+      </section>
+
+      <!-- COMMUNITY -->
+      <section id="sec-community" class="page-section">
+        <div class="page-header"><div class="page-header-text"><h2>Community Services</h2></div></div>
+        <div class="grid-3" id="aCoursesGrid"></div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- Modals -->
+<div class="modal-backdrop" id="newDecisionModal"><div class="modal"><div class="modal-header"><span class="modal-title">New Decision</span><button class="modal-close" onclick="closeModal('newDecisionModal')"><i class="fa-solid fa-xmark"></i></button></div>
+<div class="modal-body"><div class="form-group"><label class="form-label">Title</label><input class="form-control" placeholder="Decision title"></div><div class="form-group"><label class="form-label">Description</label><textarea class="form-control" rows="3"></textarea></div><div class="form-row"><div class="form-group"><label class="form-label">Date</label><input class="form-control" type="date"></div><div class="form-group"><label class="form-label">Implementation Date</label><input class="form-control" type="date"></div></div></div>
+<div class="modal-footer"><button class="btn btn-outline" onclick="closeModal('newDecisionModal')">Cancel</button><button class="btn btn-primary" onclick="closeModal('newDecisionModal')">Issue Decision</button></div></div></div>
+
+<div class="modal-backdrop" id="newUserModal"><div class="modal"><div class="modal-header"><span class="modal-title">Add User</span><button class="modal-close" onclick="closeModal('newUserModal')"><i class="fa-solid fa-xmark"></i></button></div>
+<div class="modal-body"><div class="form-group"><label class="form-label">Full Name</label><input class="form-control" placeholder="Full name"></div><div class="form-group"><label class="form-label">Email</label><input class="form-control" type="email" placeholder="Email address"></div><div class="form-group"><label class="form-label">Role</label><select class="form-control"><option>student</option><option>faculty</option><option>employee</option><option>admin</option></select></div></div>
+<div class="modal-footer"><button class="btn btn-outline" onclick="closeModal('newUserModal')">Cancel</button><button class="btn btn-primary" onclick="closeModal('newUserModal')">Create User</button></div></div></div>
+
+<div class="modal-backdrop" id="meetingDetailModal"><div class="modal modal-lg"><div class="modal-header"><span class="modal-title" id="meetingDetailTitle">Meeting Detail</span><button class="modal-close" onclick="closeModal('meetingDetailModal')"><i class="fa-solid fa-xmark"></i></button></div><div class="modal-body" id="meetingDetailBody"></div><div class="modal-footer"><button class="btn btn-primary" onclick="closeModal('meetingDetailModal')">Close</button></div></div></div>
+
+<div class="modal-backdrop" id="aNewResModal"><div class="modal"><div class="modal-header"><span class="modal-title">New Reservation</span><button class="modal-close" onclick="closeModal('aNewResModal')"><i class="fa-solid fa-xmark"></i></button></div>
+<div class="modal-body"><div class="form-group"><label class="form-label">Facility</label><select class="form-control"><option>Chemistry Lab A</option><option>Physics Lab B</option><option>Computer Lab 2</option><option>Seminar Room 1</option><option>Conference Hall</option></select></div><div class="form-group"><label class="form-label">Date</label><input class="form-control" type="date"></div><div class="form-row"><div class="form-group"><label class="form-label">From</label><input class="form-control" type="time"></div><div class="form-group"><label class="form-label">To</label><input class="form-control" type="time"></div></div><div class="form-group"><label class="form-label">Purpose</label><input class="form-control" placeholder="Reason"></div></div>
+<div class="modal-footer"><button class="btn btn-outline" onclick="closeModal('aNewResModal')">Cancel</button><button class="btn btn-primary" onclick="closeModal('aNewResModal')">Reserve</button></div></div></div>
+
+<div class="modal-backdrop" id="aMeetingModal"><div class="modal"><div class="modal-header"><span class="modal-title">Schedule Meeting</span><button class="modal-close" onclick="closeModal('aMeetingModal')"><i class="fa-solid fa-xmark"></i></button></div>
+<div class="modal-body"><div class="form-group"><label class="form-label">Title</label><input class="form-control" placeholder="Meeting title"></div><div class="form-row"><div class="form-group"><label class="form-label">Date</label><input class="form-control" type="date"></div><div class="form-group"><label class="form-label">Time</label><input class="form-control" type="time"></div></div><div class="form-group"><label class="form-label">Location</label><select class="form-control"><option>Conference Room A</option><option>Conference Room B</option><option>Dean's Office</option></select></div><div class="form-group"><label class="form-label">Agenda</label><textarea class="form-control" rows="3"></textarea></div></div>
+<div class="modal-footer"><button class="btn btn-outline" onclick="closeModal('aMeetingModal')">Cancel</button><button class="btn btn-primary" onclick="closeModal('aMeetingModal')">Schedule</button></div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="js/data.js"></script><script src="js/auth.js"></script><script src="js/app.js"></script>
+<script>
+initTheme();
+Auth.initPage();
+renderNotifications();
+renderApprovalsTable("approvalTbody");
+renderDecisionsList("decisionsList");
+renderComplaintsList("aComplaintsList","aComplaintDetail");
+renderReservationsGrid("aResGrid");
+renderMeetingsList("aMeetingsList");
+renderTrainingCourses("aCoursesGrid");
+initAdminCharts();
+initAdminReportsCharts();
+
+// Dashboard approval queue
+document.getElementById("adminApprovalQueue").innerHTML = DATA.approvals.filter(a=>a.status==="Pending").slice(0,4).map(a=>`
+  <div class="list-item">
+    <div class="list-item-icon amber"><i class="fa-solid fa-clock"></i></div>
+    <div class="list-item-body"><div class="list-item-title">${a.requester}</div><div class="list-item-sub">${a.type} · ${a.submitted}</div></div>
+    <div class="list-item-right">
+      ${badge(a.priority)}
+      <button class="btn btn-xs btn-success" onclick="event.stopPropagation();approveItem('${a.id}')">✓</button>
+      <button class="btn btn-xs btn-danger" onclick="event.stopPropagation();rejectItem('${a.id}')">✗</button>
+    </div>
+  </div>`).join("");
+
+renderActivity("adminActivity", DATA.activities);
+
+// Admin reports list
+const adminReports = ["Academic Performance Summary","Request & Complaint Analysis","Facility Utilization Report","Faculty Activity Report","Annual Statistics"];
+document.getElementById("adminReportsList").innerHTML = adminReports.map(r=>`
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border)">
+    <div style="display:flex;align-items:center;gap:10px"><i class="fa-solid fa-file-lines" style="color:var(--primary)"></i><div style="font-size:13px;font-weight:500">${r}</div></div>
+    <div style="display:flex;gap:8px"><button class="btn btn-outline btn-sm"><i class="fa-solid fa-file-arrow-down"></i> PDF</button><button class="btn btn-outline btn-sm">Excel</button></div>
+  </div>`).join("");
+
+function aComplaintDetail(id) { const c=DATA.complaints.find(x=>x.id===id); if(c) alert(`${c.title}\nStatus: ${c.status}\n${c.description}`); }
+</script>
+</body></html>

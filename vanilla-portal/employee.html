@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Science Smart Portal — Employee</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<div class="app-layout">
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand"><div class="sidebar-logo"><i class="fa-solid fa-flask"></i></div><div class="sidebar-brand-text"><h2>Science Smart Portal</h2><p>Faculty of Science</p></div></div>
+    <div class="sidebar-user"><div class="sidebar-user-info"><div class="sidebar-avatar"><span class="sidebar-avatar-text">MA</span></div><div><div class="sidebar-user-name user-name-display"></div><div class="sidebar-user-detail user-detail-display"></div></div></div><span class="role-badge employee user-role-badge">Employee</span></div>
+    <nav class="sidebar-nav">
+      <div class="nav-item active" data-section="dashboard" onclick="showSection('dashboard')"><i class="fa-solid fa-table-columns" style="width:16px"></i> Dashboard<i class="fa-solid fa-chevron-right nav-chevron"></i></div>
+      <div class="nav-item" data-section="requests" onclick="showSection('requests')"><i class="fa-solid fa-file-lines" style="width:16px"></i> Requests</div>
+      <div class="nav-item" data-section="reservations" onclick="showSection('reservations')"><i class="fa-solid fa-calendar-days" style="width:16px"></i> Reservations</div>
+      <div class="nav-item" data-section="complaints" onclick="showSection('complaints')"><i class="fa-solid fa-triangle-exclamation" style="width:16px"></i> Complaints</div>
+      <div class="nav-item" data-section="reports" onclick="showSection('reports')"><i class="fa-solid fa-chart-bar" style="width:16px"></i> Reports</div>
+      <div class="nav-item" data-section="profile" onclick="showSection('profile')"><i class="fa-solid fa-circle-user" style="width:16px"></i> My Profile</div>
+      <div class="nav-item" data-section="community" onclick="showSection('community')"><i class="fa-solid fa-globe" style="width:16px"></i> Community</div>
+    </nav>
+    <div class="sidebar-footer"><button class="btn-signout" onclick="Auth.logout()"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</button></div>
+  </aside>
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="btn btn-ghost btn-icon btn-mobile-menu" onclick="openSidebar()"><i class="fa-solid fa-bars"></i></button>
+        <div class="topbar-title"><i class="fa-solid fa-briefcase" style="color:var(--text-muted)"></i> <span class="topbar-role-text">Employee Portal</span></div>
+      </div>
+      <div class="topbar-right">
+        <button class="btn btn-ghost btn-icon" onclick="toggleTheme()"><i class="fa-solid fa-moon" id="themeIcon"></i></button>
+        <div class="notif-btn" style="position:relative"><button class="btn btn-ghost btn-icon" onclick="toggleNotif()" style="position:relative"><i class="fa-solid fa-bell"></i><span class="notif-badge" id="notifCount" style="position:absolute;top:4px;right:4px;font-size:9px;min-width:16px;height:16px;border-radius:99px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;padding:0 4px"></span></button><div class="notif-dropdown" id="notifDropdown"></div></div>
+        <div style="position:relative"><button class="btn btn-icon" onclick="toggleUserMenu()" style="border-radius:50%;width:34px;height:34px;background:var(--primary-light);color:var(--primary);font-weight:700;font-size:12px"><span class="topbar-avatar-text">MA</span></button><div class="user-dropdown" id="userDropdown"><div class="user-dropdown-info"><div class="user-dropdown-name user-name-display"></div><div class="user-dropdown-detail user-detail-display"></div></div><div class="user-dropdown-item danger" onclick="Auth.logout()"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</div></div></div>
+      </div>
+    </header>
+    <main class="content">
+
+      <!-- DASHBOARD -->
+      <section id="sec-dashboard" class="page-section active">
+        <div class="page-header"><div class="page-header-text"><h2>Employee Dashboard</h2><p>Administrative overview and activity summary.</p></div></div>
+        <div class="stat-grid">
+          <div class="stat-card blue"><div class="stat-card-top"><div><div class="stat-value">2</div><div class="stat-label">Pending Requests</div></div><div class="stat-icon"><i class="fa-solid fa-clock"></i></div></div></div>
+          <div class="stat-card green"><div class="stat-card-top"><div><div class="stat-value">3</div><div class="stat-label">Approved</div></div><div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div></div></div>
+          <div class="stat-card amber"><div class="stat-card-top"><div><div class="stat-value">3</div><div class="stat-label">Reservations</div></div><div class="stat-icon"><i class="fa-solid fa-calendar-days"></i></div></div></div>
+          <div class="stat-card red"><div class="stat-card-top"><div><div class="stat-value">2</div><div class="stat-label">Open Complaints</div></div><div class="stat-icon"><i class="fa-solid fa-triangle-exclamation"></i></div></div></div>
+        </div>
+        <div class="grid-2" style="gap:16px">
+          <div class="card"><div class="card-header"><div><div class="card-title"><i class="fa-solid fa-chart-area"></i> Activity Trend</div><div class="card-desc">Requests & reservations over 12 months</div></div></div><div class="card-body"><div class="chart-wrap"><canvas id="empActivityChart"></canvas></div></div></div>
+          <div class="card"><div class="card-header"><div class="card-title"><i class="fa-solid fa-list-check"></i> Pending Approvals</div></div>
+            <div class="card-body" style="padding:0">
+              <div id="empPendingApprovals"></div>
+            </div>
+          </div>
+          <div class="card col-span-2"><div class="card-header"><div class="card-title"><i class="fa-solid fa-clock-rotate-left"></i> Recent Activity</div></div><div class="card-body" id="empActivity"></div></div>
+        </div>
+      </section>
+
+      <!-- REQUESTS -->
+      <section id="sec-requests" class="page-section">
+        <div class="page-header"><div class="page-header-text"><h2>Requests</h2><p>Submit and track administrative requests.</p></div><button class="btn btn-primary" onclick="openModal('eNewReqModal')"><i class="fa-solid fa-plus"></i> New Request</button></div>
+        <div class="stat-grid" style="grid-template-columns:repeat(3,1fr)">
+          <div class="stat-card amber"><div class="stat-card-top"><div><div class="stat-value">2</div><div class="stat-label">Pending</div></div><div class="stat-icon"><i class="fa-solid fa-clock"></i></div></div></div>
+          <div class="stat-card green"><div class="stat-card-top"><div><div class="stat-value">3</div><div class="stat-label">Approved</div></div><div class="stat-icon"><i class="fa-solid fa-circle-check"></i></div></div></div>
+          <div class="stat-card blue"><div class="stat-card-top"><div><div class="stat-value">6</div><div class="stat-label">Total</div></div><div class="stat-icon"><i class="fa-solid fa-file-lines"></i></div></div></div>
+        </div>
+        <div class="card"><div class="card-header" style="padding-bottom:14px"><div class="card-title"><i class="fa-solid fa-file-lines"></i> Request History</div><div class="search-wrap"><i class="fa-solid fa-magnifying-glass"></i><input class="form-control search-input" id="eReqSearch" placeholder="Search…" style="width:200px;height:36px" oninput="filterTable('eReqSearch','eReqTbody')"></div></div>
+          <div class="card-body" style="padding-top:0"><div class="table-wrap"><table><thead><tr><th>ID</th><th>Type</th><th>Status</th><th>Date</th><th>Notes</th></tr></thead><tbody id="eReqTbody"></tbody></table></div></div></div>
+      </section>
+
+      <!-- RESERVATIONS -->
+      <section id="sec-reservations" class="page-section">
+        <div class="page-header"><div class="page-header-text"><h2>Reservations</h2><p>Manage facility reservations.</p></div><button class="btn btn-primary" onclick="openModal('eNewResModal')"><i class="fa-solid fa-plus"></i> New Reservation</button></div>
+        <div class="grid-3" id="eResGrid"></div>
+      </section>
+
+      <!-- COMPLAINTS -->
+      <section id="sec-complaints" class="page-section">
+        <div class="page-header"><div class="page-header-text"><h2>Complaints</h2><p>Submit and track workplace complaints.</p></div><button class="btn btn-primary" onclick="openModal('eNewComplaintModal')"><i class="fa-solid fa-plus"></i> File Complaint</button></div>
+        <div style="margin-bottom:14px"><div class="search-wrap"><i class="fa-solid fa-magnifying-glass"></i><input class="form-control search-input" id="eComplaintSearch" placeholder="Search complaints…" style="width:280px" oninput="filterList('eComplaintSearch','eComplaintsList','.list-item')"></div></div>
+        <div class="card"><div id="eComplaintsList"></div></div>
+      </section>
+
+      <!-- REPORTS -->
+      <section id="sec-reports" class="page-section">
+        <div class="page-header"><div class="page-header-text"><h2>Reports</h2><p>Access and download available reports.</p></div>
+          <div class="page-header-actions"><select class="form-control" style="height:36px;width:150px"><option>This Month</option><option>This Quarter</option><option>This Year</option></select></div>
+        </div>
+        <div class="grid-2" style="gap:16px;margin-bottom:20px">
+          <div class="card"><div class="card-header"><div><div class="card-title"><i class="fa-solid fa-chart-column"></i> Monthly Requests</div><div class="card-desc">Request volume over past 6 months</div></div></div><div class="card-body"><div class="chart-wrap"><canvas id="empReportBarChart"></canvas></div></div></div>
+          <div class="card"><div class="card-header"><div><div class="card-title"><i class="fa-solid fa-chart-line"></i> Reservations Trend</div><div class="card-desc">Trend over past 6 months</div></div></div><div class="card-body"><div class="chart-wrap"><canvas id="empReportLineChart"></canvas></div></div></div>
+        </div>
+        <div class="card"><div class="card-header"><div class="card-title"><i class="fa-solid fa-file-lines"></i> Available Reports</div></div>
+          <div class="card-body">
+            <div id="eReportsList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROFILE -->
+      <section id="sec-profile" class="page-section">
+        <div class="page-header"><div class="page-header-text"><h2>My Profile</h2><p>Personal and employment information.</p></div><button class="btn btn-outline"><i class="fa-solid fa-pen"></i> Edit</button></div>
+        <div class="profile-hero"><div class="profile-banner" style="background:linear-gradient(135deg,#064e3b,#10b981)"></div>
+          <div class="profile-body">
+            <div class="profile-avatar-wrap"><div class="profile-avatar" style="color:#10b981" id="eProfileAvatar">MA</div></div>
+            <div class="profile-name user-name-display"></div><div class="profile-role user-detail-display"></div>
+            <div class="profile-badges"><span class="badge green">Employee</span><span class="badge outline">Administrative Staff</span></div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card"><div class="card-header"><div class="card-title"><i class="fa-solid fa-circle-user"></i> Personal Info</div></div>
+            <div class="card-body">
+              <div class="form-group"><label class="form-label">Full Name</label><input class="form-control user-name-display" value="Mohamed Ali"></div>
+              <div class="form-group"><label class="form-label">Employee ID</label><input class="form-control" value="EMP-1042" readonly></div>
+              <div class="form-group"><label class="form-label">Email</label><input class="form-control" value="m.ali@sci.nvu.edu" type="email"></div>
+              <div class="form-group"><label class="form-label">Phone</label><input class="form-control" value="+20 100 222 3344" type="tel"></div>
+            </div>
+          </div>
+          <div class="card"><div class="card-header"><div class="card-title"><i class="fa-solid fa-briefcase"></i> Employment Details</div></div>
+            <div class="card-body">
+              <div class="info-row"><i class="fa-solid fa-building"></i><div><div class="info-label">Department</div><div class="info-value">Faculty Affairs</div></div></div>
+              <div class="info-row"><i class="fa-solid fa-id-badge"></i><div><div class="info-label">Position</div><div class="info-value">Administrative Officer</div></div></div>
+              <div class="info-row"><i class="fa-solid fa-calendar"></i><div><div class="info-label">Hire Date</div><div class="info-value">January 2019</div></div></div>
+              <div class="info-row"><i class="fa-solid fa-clock"></i><div><div class="info-label">Working Hours</div><div class="info-value">Sun–Thu, 8AM–4PM</div></div></div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:16px"><button class="btn btn-outline">Cancel</button><button class="btn btn-primary">Save Changes</button></div>
+      </section>
+
+      <!-- COMMUNITY -->
+      <section id="sec-community" class="page-section">
+        <div class="page-header"><div class="page-header-text"><h2>Community Services</h2></div></div>
+        <div class="grid-3" id="eCoursesGrid"></div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- Modals -->
+<div class="modal-backdrop" id="eNewReqModal"><div class="modal"><div class="modal-header"><span class="modal-title">New Request</span><button class="modal-close" onclick="closeModal('eNewReqModal')"><i class="fa-solid fa-xmark"></i></button></div>
+<div class="modal-body"><div class="form-group"><label class="form-label">Request Type</label><select class="form-control"><option>Leave Application</option><option>Equipment Request</option><option>Training Request</option><option>Certificate Request</option></select></div><div class="form-group"><label class="form-label">Priority</label><select class="form-control"><option>Normal</option><option>High</option><option>Low</option></select></div><div class="form-group"><label class="form-label">Details</label><textarea class="form-control" rows="3"></textarea></div></div>
+<div class="modal-footer"><button class="btn btn-outline" onclick="closeModal('eNewReqModal')">Cancel</button><button class="btn btn-primary" onclick="closeModal('eNewReqModal')">Submit</button></div></div></div>
+
+<div class="modal-backdrop" id="eNewResModal"><div class="modal"><div class="modal-header"><span class="modal-title">New Reservation</span><button class="modal-close" onclick="closeModal('eNewResModal')"><i class="fa-solid fa-xmark"></i></button></div>
+<div class="modal-body"><div class="form-group"><label class="form-label">Facility</label><select class="form-control"><option>Chemistry Lab A</option><option>Physics Lab B</option><option>Computer Lab 2</option><option>Seminar Room 1</option><option>Conference Hall</option></select></div><div class="form-group"><label class="form-label">Date</label><input class="form-control" type="date"></div><div class="form-row"><div class="form-group"><label class="form-label">Start Time</label><input class="form-control" type="time"></div><div class="form-group"><label class="form-label">End Time</label><input class="form-control" type="time"></div></div><div class="form-group"><label class="form-label">Purpose</label><input class="form-control" placeholder="Reason"></div></div>
+<div class="modal-footer"><button class="btn btn-outline" onclick="closeModal('eNewResModal')">Cancel</button><button class="btn btn-primary" onclick="closeModal('eNewResModal')">Reserve</button></div></div></div>
+
+<div class="modal-backdrop" id="eNewComplaintModal"><div class="modal"><div class="modal-header"><span class="modal-title">File Complaint</span><button class="modal-close" onclick="closeModal('eNewComplaintModal')"><i class="fa-solid fa-xmark"></i></button></div>
+<div class="modal-body"><div class="form-group"><label class="form-label">Category</label><select class="form-control"><option>Facilities</option><option>HR / Personnel</option><option>IT / Technical</option><option>Equipment</option><option>Safety</option></select></div><div class="form-group"><label class="form-label">Title</label><input class="form-control" placeholder="Brief description"></div><div class="form-group"><label class="form-label">Details</label><textarea class="form-control" rows="4"></textarea></div></div>
+<div class="modal-footer"><button class="btn btn-outline" onclick="closeModal('eNewComplaintModal')">Cancel</button><button class="btn btn-primary" onclick="closeModal('eNewComplaintModal')">Submit</button></div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="js/data.js"></script><script src="js/auth.js"></script><script src="js/app.js"></script>
+<script>
+initTheme();
+const user = Auth.initPage();
+renderNotifications();
+renderRequestsTable("eReqTbody");
+renderReservationsGrid("eResGrid");
+renderComplaintsList("eComplaintsList","eComplaintDetail");
+renderTrainingCourses("eCoursesGrid");
+initEmployeeCharts();
+initEmployeeReportsCharts();
+
+// Pending approvals on dashboard
+document.getElementById("empPendingApprovals").innerHTML = DATA.approvals.filter(a=>a.status==="Pending").slice(0,4).map(a=>`
+  <div class="list-item">
+    <div class="list-item-icon amber"><i class="fa-solid fa-clock"></i></div>
+    <div class="list-item-body"><div class="list-item-title">${a.requester}</div><div class="list-item-sub">${a.type} · ${a.submitted}</div></div>
+    <div class="list-item-right">${badge(a.priority)}</div>
+  </div>`).join("");
+
+renderActivity("empActivity", DATA.activities.slice(0,5));
+
+// Profile avatar
+if(user){ const a=document.getElementById("eProfileAvatar"); if(a) a.textContent=user.name.split(" ").map(n=>n[0]).join("").slice(0,2).toUpperCase(); }
+
+// Reports list
+const eReports = [
+  {id:1,title:"Monthly Activity Report",   type:"Administrative",date:"2024-03-01",status:"Available"},
+  {id:2,title:"Reservation Usage Summary", type:"Facilities",    date:"2024-03-01",status:"Available"},
+  {id:3,title:"Complaint Resolution Report",type:"Operations",   date:"2024-02-01",status:"Available"},
+  {id:4,title:"Staff Attendance Summary",  type:"HR",            date:"2024-03-01",status:"Processing"},
+];
+document.getElementById("eReportsList").innerHTML = eReports.map(r=>`
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:14px;border-radius:var(--radius);border:1px solid var(--border);background:var(--bg-muted);margin-bottom:10px">
+    <div style="display:flex;align-items:center;gap:12px">
+      <i class="fa-solid fa-file-lines" style="font-size:20px;color:var(--primary)"></i>
+      <div><div style="font-size:13px;font-weight:600">${r.title}</div><div style="font-size:11px;color:var(--text-muted)">${r.type} · ${r.date}</div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:10px">
+      ${badge(r.status)}
+      <button class="btn btn-outline btn-sm" ${r.status!=="Available"?"disabled":""}><i class="fa-solid fa-file-arrow-down"></i> PDF</button>
+      <button class="btn btn-outline btn-sm" ${r.status!=="Available"?"disabled":""}><i class="fa-solid fa-file-excel"></i> Excel</button>
+    </div>
+  </div>`).join("");
+
+function eComplaintDetail(id) { const c=DATA.complaints.find(x=>x.id===id); if(c) alert(`${c.title}\nStatus: ${c.status}\n${c.description}`); }
+</script>
+</body></html>

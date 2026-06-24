@@ -1,0 +1,108 @@
+/* ============================================================
+   SCIENCE SMART PORTAL — Responsive Styles
+   ============================================================ */
+
+/* Large Desktop */
+@media (min-width: 1280px) {
+  .stat-grid { grid-template-columns: repeat(4, 1fr); }
+  .grid-4    { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* Desktop / Laptop */
+@media (max-width: 1024px) {
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .acad-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  :root { --sidebar-width: 240px; }
+
+  /* Sidebar becomes a slide-in drawer on mobile */
+  .sidebar {
+    position: fixed; left: 0; top: 0; bottom: 0;
+    z-index: 200;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+  }
+  .sidebar.open { transform: translateX(0); }
+  .sidebar-overlay { display: block; }
+
+  /* Show mobile menu button */
+  .btn-mobile-menu { display: flex; }
+
+  /* Hide desktop role title */
+  .topbar-role-text { display: none; }
+
+  /* Notification dropdown alignment */
+  .notif-dropdown { right: -60px; width: 300px; }
+
+  /* Grid adjustments */
+  .grid-2 { grid-template-columns: 1fr; }
+  .grid-3 { grid-template-columns: 1fr; }
+  .grid-4 { grid-template-columns: 1fr 1fr; }
+  .stat-grid { grid-template-columns: 1fr 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .form-row.three { grid-template-columns: 1fr; }
+  .acad-grid { grid-template-columns: 1fr 1fr; }
+  .info-grid { grid-template-columns: 1fr; }
+
+  /* Content padding */
+  .content { padding: 14px; }
+
+  /* Page header */
+  .page-header { flex-direction: column; align-items: flex-start; gap: 10px; }
+
+  /* Hero banner */
+  .hero-banner { flex-direction: column; }
+  .hero-banner .hero-actions { width: 100%; }
+  .hero-banner .hero-actions .btn { flex: 1; justify-content: center; }
+
+  /* Profile */
+  .profile-avatar-wrap { flex-direction: column; align-items: flex-start; gap: 10px; }
+
+  /* col-span */
+  .col-span-2 { grid-column: span 1; }
+
+  /* Vote actions */
+  .vote-actions { flex-wrap: wrap; }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .stat-grid { grid-template-columns: 1fr 1fr; }
+  .grid-4    { grid-template-columns: 1fr 1fr; }
+  .acad-grid { grid-template-columns: 1fr 1fr; }
+
+  .notif-dropdown { right: -80px; width: 280px; }
+  .user-dropdown  { right: 0;     width: 200px; }
+
+  /* Table overflow handling */
+  .table-wrap { font-size: 12px; }
+  th, td { padding: 8px 10px; }
+
+  /* Modal */
+  .modal { max-width: 100%; margin: 10px; }
+  .modal-header, .modal-body, .modal-footer { padding: 14px 16px; }
+
+  .page-header-actions { width: 100%; }
+  .page-header-actions .btn { flex: 1; justify-content: center; }
+
+  /* Tabs scroll */
+  .tabs-list { overflow-x: auto; width: 100%; }
+  .tab-btn { font-size: 12px; padding: 6px 12px; }
+}
+
+/* Very small screens */
+@media (max-width: 360px) {
+  .stat-grid { grid-template-columns: 1fr; }
+  .grid-4    { grid-template-columns: 1fr; }
+  .acad-grid { grid-template-columns: 1fr; }
+}
+
+/* Print */
+@media print {
+  .sidebar, .topbar, .btn, .modal-backdrop { display: none !important; }
+  .content { padding: 0; }
+  .card { box-shadow: none; border: 1px solid #ccc; }
+}

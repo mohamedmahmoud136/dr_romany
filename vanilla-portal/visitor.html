@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Science Smart Portal — Visitor</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+<div class="app-layout">
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand"><div class="sidebar-logo"><i class="fa-solid fa-flask"></i></div><div class="sidebar-brand-text"><h2>Science Smart Portal</h2><p>Faculty of Science</p></div></div>
+    <div class="sidebar-user"><div class="sidebar-user-info"><div class="sidebar-avatar"><span class="sidebar-avatar-text">GV</span></div><div><div class="sidebar-user-name user-name-display"></div><div class="sidebar-user-detail user-detail-display"></div></div></div><span class="role-badge visitor user-role-badge">Visitor</span></div>
+    <nav class="sidebar-nav">
+      <div class="nav-item active" data-section="dashboard" onclick="showSection('dashboard')"><i class="fa-solid fa-table-columns" style="width:16px"></i> Dashboard<i class="fa-solid fa-chevron-right nav-chevron"></i></div>
+      <div class="nav-item" data-section="community" onclick="showSection('community')"><i class="fa-solid fa-globe" style="width:16px"></i> Community Services</div>
+    </nav>
+    <div class="sidebar-footer"><button class="btn-signout" onclick="Auth.logout()"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</button></div>
+  </aside>
+  <div class="main-wrapper">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="btn btn-ghost btn-icon btn-mobile-menu" onclick="openSidebar()"><i class="fa-solid fa-bars"></i></button>
+        <div class="topbar-title"><i class="fa-solid fa-globe" style="color:var(--text-muted)"></i> <span class="topbar-role-text">Visitor Portal</span></div>
+      </div>
+      <div class="topbar-right">
+        <button class="btn btn-ghost btn-icon" onclick="toggleTheme()"><i class="fa-solid fa-moon" id="themeIcon"></i></button>
+        <div class="notif-btn" style="position:relative">
+          <button class="btn btn-ghost btn-icon" onclick="toggleNotif()" style="position:relative"><i class="fa-solid fa-bell"></i><span class="notif-badge" id="notifCount" style="position:absolute;top:4px;right:4px;font-size:9px;min-width:16px;height:16px;border-radius:99px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;padding:0 4px"></span></button>
+          <div class="notif-dropdown" id="notifDropdown"></div>
+        </div>
+        <div style="position:relative">
+          <button class="btn btn-icon" onclick="toggleUserMenu()" style="border-radius:50%;width:34px;height:34px;background:var(--primary-light);color:var(--primary);font-weight:700;font-size:12px"><span class="topbar-avatar-text">GV</span></button>
+          <div class="user-dropdown" id="userDropdown"><div class="user-dropdown-info"><div class="user-dropdown-name user-name-display"></div><div class="user-dropdown-detail user-detail-display"></div></div><div class="user-dropdown-item danger" onclick="Auth.logout()"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</div></div>
+        </div>
+      </div>
+    </header>
+    <main class="content">
+
+      <!-- DASHBOARD -->
+      <section id="sec-dashboard" class="page-section active">
+        <div class="hero-banner">
+          <div><p style="opacity:.7;font-size:12px;margin-bottom:4px">Welcome to</p><h2>Science Smart Portal</h2><p>Faculty of Science · New Valley University</p></div>
+          <div class="hero-actions"><button class="btn btn-white" onclick="showSection('community')"><i class="fa-solid fa-globe"></i> Community Services</button><button class="btn btn-outline-white" onclick="showSection('community')"><i class="fa-solid fa-book-open"></i> Browse Courses</button></div>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-card blue"><div class="stat-card-top"><div><div class="stat-value">5</div><div class="stat-label">Active Courses</div></div><div class="stat-icon"><i class="fa-solid fa-book-open"></i></div></div><div class="stat-trend">Community training</div></div>
+          <div class="stat-card indigo"><div class="stat-card-top"><div><div class="stat-value">78</div><div class="stat-label">Faculty Members</div></div><div class="stat-icon"><i class="fa-solid fa-users"></i></div></div></div>
+          <div class="stat-card purple"><div class="stat-card-top"><div><div class="stat-value">5</div><div class="stat-label">Upcoming Events</div></div><div class="stat-icon"><i class="fa-solid fa-calendar-days"></i></div></div></div>
+          <div class="stat-card green"><div class="stat-card-top"><div><div class="stat-value">12</div><div class="stat-label">Open Lab Slots</div></div><div class="stat-icon"><i class="fa-solid fa-flask"></i></div></div><div class="stat-trend">Available this week</div></div>
+        </div>
+        <div class="grid-2" style="gap:16px">
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div class="card">
+              <div class="card-header"><div><div class="card-title"><i class="fa-solid fa-chart-area"></i> Portal Activity</div><div class="card-desc">Requests & reservations over the past year</div></div></div>
+              <div class="card-body"><div class="chart-wrap"><canvas id="visitorAreaChart"></canvas></div></div>
+            </div>
+            <div class="card">
+              <div class="card-header"><div class="card-title"><i class="fa-solid fa-bullhorn"></i> Recent Announcements</div><button class="btn btn-ghost btn-sm" style="font-size:12px">View All</button></div>
+              <div class="card-body" id="annoucementsContainer"></div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:16px">
+            <div class="card">
+              <div class="card-header"><div class="card-title"><i class="fa-solid fa-building-columns"></i> Departments</div></div>
+              <div class="card-body" id="deptsContainer"></div>
+            </div>
+            <div class="card">
+              <div class="card-header"><div class="card-title"><i class="fa-solid fa-address-book"></i> Contact Information</div></div>
+              <div class="card-body">
+                <div class="info-row"><i class="fa-solid fa-phone"></i><div><div class="info-label">Phone</div><div class="info-value">+20 92 600 2000</div></div></div>
+                <div class="info-row"><i class="fa-solid fa-envelope"></i><div><div class="info-label">Email</div><div class="info-value">sci@nvu.edu.eg</div></div></div>
+                <div class="info-row"><i class="fa-solid fa-location-dot"></i><div><div class="info-label">Address</div><div class="info-value">New Valley, Egypt</div></div></div>
+                <div class="info-row"><i class="fa-solid fa-clock"></i><div><div class="info-label">Working Hours</div><div class="info-value">Sun–Thu, 8AM–4PM</div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMMUNITY -->
+      <section id="sec-community" class="page-section">
+        <div class="page-header"><div class="page-header-text"><h2>Community Services</h2><p>Training courses, academic consultations, and lab services.</p></div></div>
+        <div class="tabs-list" id="visitorTabs">
+          <button class="tab-btn active" data-tab="vtab-courses" onclick="showTab('visitorTabs','vtab-courses')">Training Courses</button>
+          <button class="tab-btn" data-tab="vtab-consult" onclick="showTab('visitorTabs','vtab-consult')">Consultations</button>
+          <button class="tab-btn" data-tab="vtab-labs" onclick="showTab('visitorTabs','vtab-labs')">Lab Services</button>
+        </div>
+        <div id="vtab-courses" class="tab-panel active"><div class="grid-3" id="vCoursesGrid"></div></div>
+        <div id="vtab-consult" class="tab-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><h3 style="font-size:14px;font-weight:600">Academic Consultations</h3><button class="btn btn-primary btn-sm" onclick="openModal('vConsultModal')"><i class="fa-solid fa-plus"></i> Request</button></div>
+          <div class="card"><div id="vConsultList"></div></div>
+        </div>
+        <div id="vtab-labs" class="tab-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px"><h3 style="font-size:14px;font-weight:600">External Lab Services</h3><button class="btn btn-primary btn-sm" onclick="openModal('vLabModal')"><i class="fa-solid fa-plus"></i> Reserve Lab</button></div>
+          <div class="card"><div class="table-wrap"><table><thead><tr><th>ID</th><th>Lab</th><th>Requester</th><th>Date</th><th>Purpose</th><th>Status</th></tr></thead><tbody id="vLabTbody"></tbody></table></div></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- Modals -->
+<div class="modal-backdrop" id="vConsultModal">
+  <div class="modal"><div class="modal-header"><span class="modal-title">Request Consultation</span><button class="modal-close" onclick="closeModal('vConsultModal')"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="modal-body">
+    <div class="form-group"><label class="form-label">Topic</label><input class="form-control" placeholder="What do you need guidance on?"></div>
+    <div class="form-group"><label class="form-label">Preferred Advisor</label><select class="form-control"><option>Dr. Sara Ibrahim — Chemistry</option><option>Dr. Ahmed Farouk — Physics</option><option>Dr. Nadia Khalil — Mathematics</option></select></div>
+    <div class="form-group"><label class="form-label">Date</label><input class="form-control" type="date"></div>
+    <div class="form-group"><label class="form-label">Notes</label><textarea class="form-control" rows="3"></textarea></div>
+  </div>
+  <div class="modal-footer"><button class="btn btn-outline" onclick="closeModal('vConsultModal')">Cancel</button><button class="btn btn-primary" onclick="closeModal('vConsultModal')">Submit</button></div></div>
+</div>
+<div class="modal-backdrop" id="vLabModal">
+  <div class="modal"><div class="modal-header"><span class="modal-title">Reserve Lab</span><button class="modal-close" onclick="closeModal('vLabModal')"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="modal-body">
+    <div class="form-group"><label class="form-label">Laboratory</label><select class="form-control"><option>Analytical Chemistry Lab</option><option>Microbiology Lab</option><option>Physics Testing Lab</option><option>Environmental Analysis Lab</option></select></div>
+    <div class="form-group"><label class="form-label">Organization</label><input class="form-control" placeholder="Your organization"></div>
+    <div class="form-row"><div class="form-group"><label class="form-label">Date</label><input class="form-control" type="date"></div><div class="form-group"><label class="form-label">Duration (days)</label><input class="form-control" type="number" min="1" value="1"></div></div>
+    <div class="form-group"><label class="form-label">Purpose</label><textarea class="form-control" rows="3"></textarea></div>
+  </div>
+  <div class="modal-footer"><button class="btn btn-outline" onclick="closeModal('vLabModal')">Cancel</button><button class="btn btn-primary" onclick="closeModal('vLabModal')">Submit</button></div></div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="js/data.js"></script><script src="js/auth.js"></script><script src="js/app.js"></script>
+<script>
+initTheme();
+Auth.initPage();
+renderNotifications();
+initVisitorCharts();
+renderTrainingCourses("vCoursesGrid");
+renderConsultations("vConsultList");
+renderLabReservations("vLabTbody");
+renderAnnouncements("annoucementsContainer");
+// Departments
+document.getElementById("deptsContainer").innerHTML = DATA.departments.map(d=>`
+  <div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border)">
+    <div style="width:36px;height:36px;border-radius:var(--radius);background:var(--bg-muted);display:flex;align-items:center;justify-content:center;flex-shrink:0">
+      <i class="fa-solid ${d.icon}" style="color:var(--primary)"></i>
+    </div>
+    <div style="flex:1"><div style="font-size:13px;font-weight:600">${d.name}</div><div style="font-size:11px;color:var(--text-muted)">${d.members} faculty</div></div>
+  </div>`).join("");
+</script>
+</body></html>
